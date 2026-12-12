@@ -1,5 +1,13 @@
 # Lintel — agent guidance
 
+<!-- aylith-handbook:start -->
+> **📖 Aylith handbook (authoritative).** This repo is part of the `aylith-labs` lab. Before any
+> cross-repo, catalog, design-system, CI/runner, or data-flow work you **must** consult the org
+> handbook — the single source of truth for these conventions:
+> https://github.com/aylith-labs/aylith-handbook (locally `../aylith-handbook/`, skill `aylith-labs`).
+<!-- aylith-handbook:end -->
+
+
 Lintel is a specification plus data: JSON **manifests** that tell a terminal how to recognise a
 reference in its output (issue key, PR, session id…), look it up and render a hover card. There is
 no runtime here — `SPEC.md` is the contract, `schema/` the JSON Schema, `integrations/` the
