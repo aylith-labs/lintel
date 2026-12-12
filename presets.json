@@ -183,7 +183,7 @@
                 "https"
             ],
             "fileTypeGroup": "media",
-            "example": "/home/steve/captures/screenshot.png",
+            "example": "/home/user/captures/screenshot.png",
             "preview": true,
             "legacyNames": [
                 "Media: Images, audio & video"
@@ -199,7 +199,7 @@
                 "file"
             ],
             "fileTypeGroup": "sourceCode",
-            "example": "/home/steve/projects/lintel/example.ts",
+            "example": "/home/user/projects/lintel/example.ts",
             "preview": true
         },
         {
@@ -224,7 +224,7 @@
                 "csv",
                 "tsv"
             ],
-            "example": "/home/steve/notes.md",
+            "example": "/home/user/notes.md",
             "preview": true
         },
         {
@@ -240,7 +240,7 @@
             "extensions": [
                 "pdf"
             ],
-            "example": "/home/steve/report.pdf",
+            "example": "/home/user/report.pdf",
             "preview": true
         },
         {
@@ -258,7 +258,7 @@
                 "xlsx",
                 "pptx"
             ],
-            "example": "/home/steve/report.docx",
+            "example": "/home/user/report.docx",
             "preview": true
         },
         {

@@ -155,12 +155,12 @@ const HOSTS = [
 	{
 		name: "Windows Terminal",
 		flag: "--terminal",
-		dir: "/mnt/c/Users/steve/projects/mullion/src/cascadia/TerminalSettingsModel/integrations",
+		dir: "/mnt/c/Users/user/projects/mullion/src/cascadia/TerminalSettingsModel/integrations",
 	},
 	{
 		name: "Torbie",
 		flag: "--torbie",
-		dir: "/mnt/c/Users/steve/projects/tabby/tabby-links/src/integrations",
+		dir: "/mnt/c/Users/user/projects/tabby/tabby-links/src/integrations",
 	},
 ];
 

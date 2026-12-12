@@ -1,13 +1,13 @@
 [
   {
-    "text": "Z:\\home\\stevenp\\screenshots\\x.png",
+    "text": "Z:\\home\\user\\screenshots\\x.png",
     "windows": true,
     "source": "Ubuntu",
     "distros": [
       "Debian"
     ],
     "paths": [
-      "Z:\\home\\stevenp\\screenshots\\x.png"
+      "Z:\\home\\user\\screenshots\\x.png"
     ]
   },
   {
@@ -36,12 +36,12 @@
     ]
   },
   {
-    "text": "/mnt/c/Users/steve/file.md",
+    "text": "/mnt/c/Users/user/file.md",
     "windows": true,
     "source": "Ubuntu",
     "distros": [],
     "paths": [
-      "C:\\Users\\steve\\file.md"
+      "C:\\Users\\user\\file.md"
     ]
   },
   {
@@ -84,10 +84,10 @@
       "Debian"
     ],
     "homes": {
-      "Ubuntu": "/home/stevenp"
+      "Ubuntu": "/home/user"
     },
     "paths": [
-      "\\\\wsl.localhost\\Ubuntu\\home\\stevenp\\.claude\\plans\\notes-tui-handoff-prompt.md"
+      "\\\\wsl.localhost\\Ubuntu\\home\\user\\.claude\\plans\\notes-tui-handoff-prompt.md"
     ]
   },
   {
@@ -120,11 +120,11 @@
       "Ubuntu"
     ],
     "homes": {
-      "": "C:\\Users\\steve",
-      "Ubuntu": "/home/stevenp"
+      "": "C:\\Users\\user",
+      "Ubuntu": "/home/user"
     },
     "paths": [
-      "C:\\Users\\steve\\.claude\\settings.json"
+      "C:\\Users\\user\\.claude\\settings.json"
     ]
   },
   {
@@ -329,7 +329,7 @@
     "remote": false
   },
   {
-    "uncPath": "/home/stevenp/x.md",
+    "uncPath": "/home/user/x.md",
     "localNames": [
       "NEXTGEN",
       "nextgen.example.lan"
