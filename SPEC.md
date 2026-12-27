@@ -117,6 +117,9 @@ the same manifest, or a built-in button id, and the host runs it instead of foll
 Two steps **MAY** share an `id`; the later one that actually runs replaces the earlier result. That
 is how `when`/`unless` express a branch without the field paths having to know which arm fired.
 
+A host **MAY** leave out an `optional` step whose result nothing the card shows, and no step that
+runs, reads. Turning on a part that reads it then asks again.
+
 ## 7. Actions
 
 `"kind": "button"` fires one request. `"kind": "choice"` offers options an earlier step produced and
