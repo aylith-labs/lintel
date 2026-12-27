@@ -278,6 +278,159 @@
             "match": "link",
             "example": "https://getunblocked.com/dashboard/team/current/coding-task/UNB-123",
             "preview": true
+        },
+        {
+            "id": "linear-issue-links",
+            "integration": "linear",
+            "label": "Issue links",
+            "description": "Linear issue URLs",
+            "match": "link",
+            "example": "https://linear.app/acme/issue/ACME-142/fix-the-login-page",
+            "preview": true
+        },
+        {
+            "id": "gitlab-merge-requests",
+            "integration": "gitlab",
+            "label": "Merge request links",
+            "description": "GitLab merge request URLs",
+            "match": "link",
+            "example": "https://gitlab.com/acme/widgets/-/merge_requests/34",
+            "preview": true
+        },
+        {
+            "id": "bitbucket-pull-requests",
+            "integration": "bitbucket",
+            "label": "Pull request links",
+            "description": "Bitbucket pull request URLs",
+            "match": "link",
+            "example": "https://bitbucket.org/acme/widgets/pull-requests/34",
+            "preview": true
+        },
+        {
+            "id": "confluence-page-links",
+            "integration": "confluence",
+            "label": "Page links",
+            "description": "Confluence Cloud page URLs",
+            "match": "link",
+            "example": "https://example.atlassian.net/wiki/spaces/ACME/pages/123456789/Release+checklist",
+            "preview": true
+        },
+        {
+            "id": "notion-page-links",
+            "integration": "notion",
+            "label": "Page links",
+            "description": "Notion page URLs",
+            "match": "link",
+            "example": "https://www.notion.so/acme/Release-checklist-0123456789abcdef0123456789abcdef",
+            "preview": true
+        },
+        {
+            "id": "sentry-issue-links",
+            "integration": "sentry",
+            "label": "Issue links",
+            "description": "Sentry issue URLs, on sentry.io",
+            "match": "link",
+            "example": "https://acme.sentry.io/issues/1234567890/",
+            "preview": true
+        },
+        {
+            "id": "trello-card-links",
+            "integration": "trello",
+            "label": "Card links",
+            "description": "Trello card URLs",
+            "match": "link",
+            "example": "https://trello.com/c/AbCd1234/34-fix-the-login-page",
+            "preview": true
+        },
+        {
+            "id": "asana-task-links",
+            "integration": "asana",
+            "label": "Task links",
+            "description": "Asana task URLs, the /task/ form",
+            "match": "link",
+            "example": "https://app.asana.com/1/12345/project/123456789/task/987654321",
+            "preview": true
+        },
+        {
+            "id": "clickup-task-links",
+            "integration": "clickup",
+            "label": "Task links",
+            "description": "ClickUp task URLs",
+            "match": "link",
+            "example": "https://app.clickup.com/t/abc123xyz",
+            "preview": true
+        },
+        {
+            "id": "shortcut-story-links",
+            "integration": "shortcut",
+            "label": "Story links",
+            "description": "Shortcut story URLs",
+            "match": "link",
+            "example": "https://app.shortcut.com/acme/story/142/fix-the-login-page",
+            "preview": true
+        },
+        {
+            "id": "figma-file-links",
+            "integration": "figma",
+            "label": "File links",
+            "description": "Figma design, FigJam and prototype URLs",
+            "match": "link",
+            "example": "https://www.figma.com/design/AbCdEfGhIjKlMnOpQrStUv/Login-page",
+            "preview": true
+        },
+        {
+            "id": "pagerduty-incident-links",
+            "integration": "pagerduty",
+            "label": "Incident links",
+            "description": "PagerDuty incident URLs",
+            "match": "link",
+            "example": "https://acme.pagerduty.com/incidents/Q0ABCDEF123456",
+            "preview": true
+        },
+        {
+            "id": "datadog-monitor-links",
+            "integration": "datadog",
+            "label": "Monitor links",
+            "description": "Datadog monitor URLs",
+            "match": "link",
+            "example": "https://app.datadoghq.com/monitors/12345678",
+            "preview": true
+        },
+        {
+            "id": "azure-devops-work-items",
+            "integration": "azure-devops",
+            "label": "Work item links",
+            "description": "Azure DevOps work item URLs",
+            "match": "link",
+            "example": "https://dev.azure.com/acme/widgets/_workitems/edit/142",
+            "preview": true
+        },
+        {
+            "id": "npm-package-links",
+            "integration": "npm",
+            "label": "Package links",
+            "description": "npm package URLs",
+            "match": "link",
+            "example": "https://www.npmjs.com/package/@acme/widgets",
+            "preview": true
+        },
+        {
+            "id": "crates-crate-links",
+            "integration": "crates",
+            "label": "Crate links",
+            "description": "crates.io crate URLs",
+            "match": "link",
+            "example": "https://crates.io/crates/acme-widgets",
+            "preview": true
+        },
+        {
+            "id": "pypi-project-links",
+            "integration": "pypi",
+            "label": "Project links",
+            "description": "PyPI project URLs",
+            "match": "link",
+            "example": "https://pypi.org/project/acme-widgets/",
+            "preview": true
         }
     ]
 }

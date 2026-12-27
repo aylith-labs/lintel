@@ -1,0 +1,69 @@
+{
+    "id": "figma",
+    "name": "Figma",
+    "icon": "ms-appx:///IntegrationIcons/figma.png",
+    "version": 1,
+    "cacheSeconds": 300,
+    "settings": [],
+    "credentials": [
+        {
+            "key": "token",
+            "label": "Personal access token",
+            "description": "Create one in Figma under Settings → Security with the file_metadata:read scope. Add file_comments:read to show comments.",
+            "secret": true,
+            "required": true
+        }
+    ],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://(?:www\\.)?figma\\.com/(?:file|design|board|slides|buzz|site|make|proto)/(?:[A-Za-z0-9]+/branch/)?(?<key>[A-Za-z0-9]+)",
+            "description": "File links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "meta",
+            "type": "http",
+            "method": "GET",
+            "url": "https://api.figma.com/v1/files/{{key}}/meta",
+            "auth": { "type": "header", "header": "X-Figma-Token", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "comments",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "url": "https://api.figma.com/v1/files/{{key}}/comments?as_md=true",
+            "auth": { "type": "header", "header": "X-Figma-Token", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "name", "label": "Name", "path": "meta:/file/name", "kind": "title", "default": true },
+        { "key": "type", "placement": "header", "label": "Type", "path": "meta:/file/editorType", "kind": "text", "default": true },
+        { "key": "project", "placement": "header", "label": "Project", "path": "meta:/file/folder_name", "kind": "text", "default": true },
+        { "key": "thumbnail", "label": "Preview", "path": "meta:/file/thumbnail_url", "kind": "image", "default": true },
+        { "key": "editor", "label": "Last edited by", "path": "meta:/file/last_touched_by/handle", "kind": "text", "iconPath": "meta:/file/last_touched_by/img_url", "default": true },
+        { "key": "updated", "label": "Updated", "path": "meta:/file/last_touched_at", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "creator", "label": "Created by", "path": "meta:/file/creator/handle", "kind": "text", "iconPath": "meta:/file/creator/img_url", "default": false },
+        { "key": "access", "label": "Link access", "path": "meta:/file/link_access", "kind": "text", "default": false }
+    ],
+    "tabs": [
+        {
+            "key": "comments",
+            "label": "Comments",
+            "kind": "list",
+            "path": "comments:/comments",
+            "format": "markdown",
+            "itemAuthorPath": "/user/handle",
+            "itemAvatarPath": "/user/img_url",
+            "itemBodyPath": "/message",
+            "itemTimePath": "/created_at",
+            "default": false
+        }
+    ]
+}

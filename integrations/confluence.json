@@ -1,0 +1,133 @@
+{
+    "id": "confluence",
+    "name": "Confluence",
+    "icon": "ms-appx:///IntegrationIcons/confluence.png",
+    "version": 1,
+    "cacheSeconds": 300,
+    "settings": [
+        {
+            "key": "host",
+            "label": "Site host",
+            "placeholder": "acme.atlassian.net",
+            "description": "The Confluence Cloud site whose links to preview. Credentials are only ever sent to this host.",
+            "required": true
+        }
+    ],
+    "credentials": [
+        {
+            "key": "email",
+            "label": "Account email",
+            "description": "The Atlassian account the API token belongs to.",
+            "secret": false,
+            "required": true
+        },
+        {
+            "key": "token",
+            "label": "API token",
+            "description": "Create one without scopes at id.atlassian.com → Security → API tokens. A token with scopes does not work on a site's own address.",
+            "secret": true,
+            "required": true
+        }
+    ],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://[^/]+/wiki/spaces/(?<space>[^/?#]+)/pages/(?:edit-v2/)?(?<key>\\d+)",
+            "hostSetting": "host",
+            "description": "Page links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://[^/]+/wiki/spaces/(?<space>[^/?#]+)/(?<isblog>blog)/\\d+/\\d+/\\d+/(?<key>\\d+)",
+            "hostSetting": "host",
+            "description": "Blog post links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "page",
+            "type": "http",
+            "method": "GET",
+            "unless": "{{isblog}}",
+            "url": "https://{{settings.host}}/wiki/api/v2/pages/{{key}}",
+            "auth": { "type": "basic", "user": "{{credentials.email}}", "password": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "page",
+            "type": "http",
+            "method": "GET",
+            "when": "{{isblog}}",
+            "url": "https://{{settings.host}}/wiki/api/v2/blogposts/{{key}}",
+            "auth": { "type": "basic", "user": "{{credentials.email}}", "password": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "space",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "when": "{{page:/spaceId}}",
+            "url": "https://{{settings.host}}/wiki/api/v2/spaces/{{page:/spaceId}}",
+            "auth": { "type": "basic", "user": "{{credentials.email}}", "password": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "editor",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "when": "{{page:/version/authorId}}",
+            "url": "https://{{settings.host}}/wiki/rest/api/user?accountId={{page:/version/authorId}}",
+            "auth": { "type": "basic", "user": "{{credentials.email}}", "password": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "author",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "when": "{{page:/authorId}}",
+            "url": "https://{{settings.host}}/wiki/rest/api/user?accountId={{page:/authorId}}",
+            "auth": { "type": "basic", "user": "{{credentials.email}}", "password": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "search",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "url": "https://{{settings.host}}/wiki/rest/api/search?cql=id%3D{{key}}&limit=1&excerpt=indexed_unescaped",
+            "auth": { "type": "basic", "user": "{{credentials.email}}", "password": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "title", "label": "Title", "path": "page:/title", "kind": "title", "default": true },
+        { "key": "status", "placement": "status", "label": "Status", "path": "page:/status", "kind": "badge", "default": true },
+        { "key": "space", "placement": "header", "link": "https://{{settings.host}}/wiki/spaces/{{space:/key}}", "label": "Space", "path": "space:/name", "kind": "text", "default": true },
+        { "key": "editor", "label": "Last edited by", "path": "editor:/displayName", "kind": "text", "default": true },
+        { "key": "updated", "label": "Updated", "path": "page:/version/createdAt", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "author", "label": "Created by", "path": "author:/displayName", "kind": "text", "default": false },
+        { "key": "created", "label": "Created", "path": "page:/createdAt", "kind": "text", "format": "relativeTime", "default": false },
+        { "key": "versionNumber", "label": "Version", "path": "page:/version/number", "kind": "text", "default": false },
+        { "key": "versionMessage", "label": "Version note", "path": "page:/version/message", "kind": "text", "default": false }
+    ],
+    "tabs": [
+        {
+            "key": "excerpt",
+            "label": "Excerpt",
+            "kind": "body",
+            "path": "search:/results/0/excerpt",
+            "format": "markdown",
+            "default": true
+        }
+    ],
+    "account": { "provider": "confluence" }
+}

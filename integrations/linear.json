@@ -1,0 +1,91 @@
+{
+    "id": "linear",
+    "name": "Linear",
+    "icon": "ms-appx:///IntegrationIcons/linear.png",
+    "version": 1,
+    "cacheSeconds": 300,
+    "settings": [
+        {
+            "key": "workspace",
+            "label": "Workspace",
+            "placeholder": "acme",
+            "description": "The name in your Linear links: linear.app/acme/issue/ACME-142 is the workspace acme. Used to open an issue key found in output.",
+            "required": true
+        }
+    ],
+    "credentials": [
+        {
+            "key": "token",
+            "label": "Personal API key",
+            "description": "Create one at linear.app/settings/account/security with Read access.",
+            "secret": true,
+            "required": true
+        }
+    ],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://linear\\.app/(?<workspace>[^/?#]+)/issue/(?<key>[A-Z][A-Z0-9]*-\\d+)",
+            "description": "Issue links"
+        },
+        {
+            "kind": "text",
+            "pattern": "\\b(?<key>[A-Z][A-Z0-9]{1,6}-\\d{1,7})\\b",
+            "suggested": true,
+            "description": "Issue keys in output, like ACME-142. Jira keys look exactly the same, so use this only where the keys are Linear's",
+            "link": "https://linear.app/{{settings.workspace}}/issue/{{key}}"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "result",
+            "type": "http",
+            "method": "POST",
+            "url": "https://api.linear.app/graphql",
+            "auth": { "type": "header", "header": "Authorization", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json", "Content-Type": "application/json" },
+            "body": "{\"query\":\"query Card($id: String!) { issue(id: $id) { identifier title description priorityLabel estimate dueDate createdAt updatedAt state { name } assignee { displayName avatarUrl } creator { displayName avatarUrl } team { name } project { name } cycle { number } parent { identifier } labels(first: 5) { nodes { name } } comments(last: 25) { nodes { body createdAt user { displayName avatarUrl } } } } }\",\"variables\":{\"id\":\"{{key}}\"} }",
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "title", "label": "Title", "path": "result:/data/issue/title", "kind": "title", "default": true },
+        { "key": "status", "placement": "status", "label": "Status", "path": "result:/data/issue/state/name", "kind": "badge", "default": true },
+        { "key": "priority", "placement": "header", "label": "Priority", "path": "result:/data/issue/priorityLabel", "kind": "text", "default": true },
+        { "key": "parent", "placement": "header", "link": "https://linear.app/{{settings.workspace}}/issue/{{result:/data/issue/parent/identifier}}", "label": "Parent", "path": "result:/data/issue/parent/identifier", "kind": "text", "default": true },
+        { "key": "assignee", "label": "Assignee", "path": "result:/data/issue/assignee/displayName", "kind": "text", "iconPath": "result:/data/issue/assignee/avatarUrl", "default": true },
+        { "key": "updated", "label": "Updated", "path": "result:/data/issue/updatedAt", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "project", "label": "Project", "path": "result:/data/issue/project/name", "kind": "text", "default": false },
+        { "key": "team", "label": "Team", "path": "result:/data/issue/team/name", "kind": "text", "default": false },
+        { "key": "cycle", "label": "Cycle", "path": "result:/data/issue/cycle/number", "kind": "text", "default": false },
+        { "key": "label", "label": "First label", "path": "result:/data/issue/labels/nodes/0/name", "kind": "text", "default": false },
+        { "key": "estimate", "label": "Estimate", "path": "result:/data/issue/estimate", "kind": "text", "default": false },
+        { "key": "due", "label": "Due", "path": "result:/data/issue/dueDate", "kind": "text", "default": false },
+        { "key": "creator", "label": "Created by", "path": "result:/data/issue/creator/displayName", "kind": "text", "iconPath": "result:/data/issue/creator/avatarUrl", "default": false },
+        { "key": "created", "label": "Created", "path": "result:/data/issue/createdAt", "kind": "text", "format": "relativeTime", "default": false },
+        { "key": "error", "label": "Linear", "path": "result:/errors/0/message", "kind": "badge", "color": "#c0392b", "default": true }
+    ],
+    "tabs": [
+        {
+            "key": "description",
+            "label": "Description",
+            "kind": "body",
+            "path": "result:/data/issue/description",
+            "format": "markdown",
+            "default": true
+        },
+        {
+            "key": "comments",
+            "label": "Comments",
+            "kind": "list",
+            "path": "result:/data/issue/comments/nodes",
+            "format": "markdown",
+            "itemAuthorPath": "/user/displayName",
+            "itemAvatarPath": "/user/avatarUrl",
+            "itemBodyPath": "/body",
+            "itemTimePath": "/createdAt",
+            "default": false
+        }
+    ],
+    "account": { "provider": "linear" }
+}

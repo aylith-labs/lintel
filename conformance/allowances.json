@@ -7,7 +7,9 @@
         "",
         "Each entry names the manifest, the top-level keys that may differ, and the reason -- which",
         "must be about the HOST, not about the manifest. 'We have not synced it yet' is not a reason;",
-        "it is the failure this suite exists to report."
+        "it is the failure this suite exists to report.",
+        "",
+        "`omits` lists the manifests a host may leave out altogether. One it ships is still compared."
     ],
     "hosts": {
         "Torbie": [
@@ -26,5 +28,51 @@
                 "reason": "The html representation RUNS in Torbie and is compiled-but-disabled in Windows Terminal, which needs a feature flag and a WebView2 runtime it does not ship. The contract is identical; only whether it draws differs, and a host that ignores the key renders the fields list."
             }
         ]
+    },
+    "omits": {
+        "Windows Terminal": {
+            "reason": "It draws an integration's logo from a PNG in its package, and has one for the first six only. A manifest it does ship must still match.",
+            "manifests": [
+                "asana.json",
+                "azure-devops.json",
+                "bitbucket.json",
+                "clickup.json",
+                "confluence.json",
+                "crates.json",
+                "datadog.json",
+                "figma.json",
+                "gitlab.json",
+                "linear.json",
+                "notion.json",
+                "npm.json",
+                "pagerduty.json",
+                "pypi.json",
+                "sentry.json",
+                "shortcut.json",
+                "trello.json"
+            ]
+        },
+        "Torbie": {
+            "reason": "It bundles the first six integrations at build time. A manifest it does ship must still match.",
+            "manifests": [
+                "asana.json",
+                "azure-devops.json",
+                "bitbucket.json",
+                "clickup.json",
+                "confluence.json",
+                "crates.json",
+                "datadog.json",
+                "figma.json",
+                "gitlab.json",
+                "linear.json",
+                "notion.json",
+                "npm.json",
+                "pagerduty.json",
+                "pypi.json",
+                "sentry.json",
+                "shortcut.json",
+                "trello.json"
+            ]
+        }
     }
 }

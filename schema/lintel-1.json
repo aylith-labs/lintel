@@ -117,9 +117,17 @@
             "properties": {
                 "provider": {
                     "enum": [
+                        "asana",
+                        "clickup",
+                        "confluence",
                         "github",
+                        "gitlab",
                         "jira",
-                        "slack"
+                        "linear",
+                        "notion",
+                        "shortcut",
+                        "slack",
+                        "trello"
                     ]
                 }
             },

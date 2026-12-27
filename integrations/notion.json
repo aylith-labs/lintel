@@ -1,0 +1,100 @@
+{
+    "id": "notion",
+    "name": "Notion",
+    "icon": "ms-appx:///IntegrationIcons/notion.png",
+    "version": 1,
+    "cacheSeconds": 300,
+    "settings": [],
+    "credentials": [
+        {
+            "key": "token",
+            "label": "Access token",
+            "description": "A personal access token with the Notion API capability, from the developer portal at notion.so/developers. An internal connection's token works too, for the pages shared with it.",
+            "secret": true,
+            "required": true
+        }
+    ],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://(?:[a-z0-9-]+\\.)?notion\\.(?:so|com|site)/(?![^#]*[?&][pv]=)(?:[^?#]*[/-])?(?<key>[0-9a-f]{32})(?:[?#]|$)",
+            "description": "Page links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://(?:[a-z0-9-]+\\.)?notion\\.(?:so|com|site)/[^?#]*\\?(?:[^#]*&)?p=(?<key>[0-9a-f]{32})(?:[&#]|$)",
+            "description": "Links to a page opened from a database"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "page",
+            "type": "http",
+            "method": "GET",
+            "url": "https://api.notion.com/v1/pages/{{key}}",
+            "auth": { "type": "bearer", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json", "Notion-Version": "2026-12-01" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "title",
+            "type": "http",
+            "method": "GET",
+            "url": "https://api.notion.com/v1/pages/{{key}}/properties/title",
+            "auth": { "type": "bearer", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json", "Notion-Version": "2026-12-01" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "editor",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "when": "{{page:/last_edited_by/id}}",
+            "url": "https://api.notion.com/v1/users/{{page:/last_edited_by/id}}",
+            "auth": { "type": "bearer", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json", "Notion-Version": "2026-12-01" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "creator",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "when": "{{page:/created_by/id}}",
+            "url": "https://api.notion.com/v1/users/{{page:/created_by/id}}",
+            "auth": { "type": "bearer", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json", "Notion-Version": "2026-12-01" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "content",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "url": "https://api.notion.com/v1/pages/{{key}}/markdown?markdown_version=v2",
+            "auth": { "type": "bearer", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json", "Notion-Version": "2026-12-01" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "title", "label": "Title", "path": "title:/results/0/title/plain_text", "kind": "title", "default": true },
+        { "key": "editor", "label": "Last edited by", "path": "editor:/name", "kind": "text", "iconPath": "editor:/avatar_url", "default": true },
+        { "key": "updated", "label": "Updated", "path": "page:/last_edited_time", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "creator", "label": "Created by", "path": "creator:/name", "kind": "text", "iconPath": "creator:/avatar_url", "default": false },
+        { "key": "created", "label": "Created", "path": "page:/created_time", "kind": "text", "format": "relativeTime", "default": false },
+        { "key": "icon", "label": "Icon", "path": "page:/icon/emoji", "kind": "text", "default": false }
+    ],
+    "tabs": [
+        {
+            "key": "content",
+            "label": "Content",
+            "kind": "body",
+            "path": "content:/markdown",
+            "format": "markdown",
+            "default": true
+        }
+    ],
+    "account": { "provider": "notion" }
+}

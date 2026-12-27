@@ -1,6 +1,6 @@
 # The Lintel standard, version 1
 
-**Status: draft.** Windows Terminal and Torbie are documented consumers. The conformance suite
+**Status: draft.** Windows Terminal, Torbie and shefrd are documented consumers. The conformance suite
 checks manifest copies when their directories are available; it does not prove runtime behavior.
 Shefrd produces addresses described by a Lintel manifest, but is not checked as a host by the suite.
 
@@ -177,7 +177,7 @@ steps as opt-in, and **SHOULD** show the user what a manifest will reach before 
 
 ## 11. Conformance
 
-`conformance/run.mjs --terminal <manifest-directory>` or `--torbie <manifest-directory>` checks a
+`conformance/run.mjs --terminal <manifest-directory>` or `--torbie <manifest-directory>` or `--shefrd <manifest-directory>` checks a
 specific host's manifest copies. The suite checks basic manifest structure, preset examples and
 top-level key parity with allowed differences. It does not test host runtime behavior. A default
 run with no available host directory validates only the canonical data.
@@ -244,8 +244,12 @@ omitted, including parent links for issues with no parent.
 
 ## Account checks and preferred GitHub organizations
 
-An optional `account: { "provider": "github" | "jira" | "slack" }` declares
-which read-only account adapter a host can offer in integration settings. An
+An optional `account: { "provider": … }` declares which read-only account adapter
+a host can offer in integration settings. The names are `asana`, `clickup`,
+`confluence`, `github`, `gitlab`, `jira`, `linear`, `notion`, `shortcut`, `slack`
+and `trello`: the services that say who a sign-in belongs to without asking for
+more access than the manifest's own lookups need. The adapter's address is the
+host's, never the manifest's. An
 unsupported provider must be reported as unavailable, never as connected.
 Disabled integrations must not be contacted. A host displays verified account
 name, login and avatar when available, plus a refresh control and explicit

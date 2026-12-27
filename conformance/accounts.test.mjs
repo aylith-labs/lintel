@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read = name => JSON.parse(readFileSync(new URL('../integrations/' + name + '.json', import.meta.url)));
-for (const provider of ['github','jira','slack']) assert.equal(read(provider).account.provider,provider);
+for (const provider of ['asana','clickup','confluence','github','gitlab','jira','linear','notion','shortcut','slack','trello']) assert.equal(read(provider).account.provider,provider);
 const github = read('github');
 assert.equal(github.settings.find(x => x.key === 'candidateOwners').editor,'github-owners');
 assert.equal(github.settings.find(x => x.key === 'repoOwners').editor,'github-repo-owners');

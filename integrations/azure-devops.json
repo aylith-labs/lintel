@@ -1,0 +1,117 @@
+{
+    "id": "azure-devops",
+    "name": "Azure DevOps",
+    "icon": "ms-appx:///IntegrationIcons/azure-devops.png",
+    "version": 1,
+    "cacheSeconds": 300,
+    "settings": [
+        {
+            "key": "host",
+            "label": "Host",
+            "placeholder": "devops.example.com",
+            "default": "dev.azure.com",
+            "description": "dev.azure.com, or the host of your own Azure DevOps Server. The token is only ever sent to this host.",
+            "required": true
+        }
+    ],
+    "credentials": [
+        {
+            "key": "token",
+            "label": "Personal access token",
+            "description": "Create one under User settings → Personal access tokens for your organization, with Work Items (Read) and Code (Read).",
+            "secret": true,
+            "required": true
+        }
+    ],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https?://[^/]+/(?<org>[^/?#%]+)/(?:[^/?#]+/)?_workitems/edit/(?<item>\\d+)",
+            "hostSetting": "host",
+            "description": "Work item links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https?://[^/]+/(?<org>[^/?#%]+)/(?:[^/?#]+/)?_git/[^/?#]+/pullrequest/(?<pull>\\d+)",
+            "hostSetting": "host",
+            "description": "Pull request links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://(?<org>[a-z0-9-]+)\\.visualstudio\\.com/(?:[^?#]*/)?_workitems/edit/(?<item>\\d+)",
+            "description": "Work item links, the older visualstudio.com form"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://(?<org>[a-z0-9-]+)\\.visualstudio\\.com/(?:[^?#]*/)?_git/[^/?#]+/pullrequest/(?<pull>\\d+)",
+            "description": "Pull request links, the older visualstudio.com form"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "item",
+            "type": "http",
+            "method": "GET",
+            "when": "{{item}}",
+            "url": "https://{{settings.host}}/{{org}}/_apis/wit/workitems/{{item}}?api-version=7.1",
+            "auth": { "type": "basic", "user": "", "password": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "pull",
+            "type": "http",
+            "method": "GET",
+            "when": "{{pull}}",
+            "url": "https://{{settings.host}}/{{org}}/_apis/git/pullrequests/{{pull}}?api-version=7.1",
+            "auth": { "type": "basic", "user": "", "password": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fieldGroups": [
+        {
+            "key": "item",
+            "label": "Work item",
+            "fields": [ "title", "state", "type", "priority", "assignee", "changed", "project", "area", "iteration", "creator", "tags" ]
+        },
+        {
+            "key": "pull",
+            "label": "Pull request",
+            "fields": [ "pullTitle", "pullStatus", "pullRepository", "pullAuthor", "pullSource", "pullTarget", "pullCreated", "pullMerge", "pullReviewer", "pullClosed" ]
+        }
+    ],
+    "fields": [
+        { "key": "title", "label": "Title", "path": "item:/fields/System.Title", "kind": "title", "default": true },
+        { "key": "state", "placement": "status", "label": "State", "path": "item:/fields/System.State", "kind": "badge", "default": true },
+        { "key": "type", "placement": "header", "label": "Type", "path": "item:/fields/System.WorkItemType", "kind": "text", "default": true },
+        { "key": "priority", "placement": "header", "label": "Priority", "path": "item:/fields/Microsoft.VSTS.Common.Priority", "kind": "text", "default": true },
+        { "key": "assignee", "label": "Assigned to", "path": "item:/fields/System.AssignedTo/displayName", "kind": "text", "iconPath": "item:/fields/System.AssignedTo/imageUrl", "default": true },
+        { "key": "changed", "label": "Updated", "path": "item:/fields/System.ChangedDate", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "project", "label": "Project", "path": "item:/fields/System.TeamProject", "kind": "text", "default": false },
+        { "key": "area", "label": "Area", "path": "item:/fields/System.AreaPath", "kind": "text", "default": false },
+        { "key": "iteration", "label": "Iteration", "path": "item:/fields/System.IterationPath", "kind": "text", "default": false },
+        { "key": "creator", "label": "Created by", "path": "item:/fields/System.CreatedBy/displayName", "kind": "text", "iconPath": "item:/fields/System.CreatedBy/imageUrl", "default": false },
+        { "key": "tags", "label": "Tags", "path": "item:/fields/System.Tags", "kind": "text", "default": false },
+        { "key": "pullTitle", "label": "Title", "path": "pull:/title", "kind": "title", "default": true },
+        { "key": "pullStatus", "placement": "status", "label": "Status", "path": "pull:/status", "kind": "badge", "default": true },
+        { "key": "pullRepository", "placement": "header", "label": "Repository", "path": "pull:/repository/name", "kind": "text", "default": true },
+        { "key": "pullAuthor", "label": "Author", "path": "pull:/createdBy/displayName", "kind": "text", "iconPath": "pull:/createdBy/imageUrl", "default": true },
+        { "key": "pullSource", "label": "Branch", "path": "pull:/sourceRefName", "kind": "text", "default": true },
+        { "key": "pullTarget", "label": "Into", "path": "pull:/targetRefName", "kind": "text", "default": true },
+        { "key": "pullCreated", "label": "Opened", "path": "pull:/creationDate", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "pullMerge", "label": "Merge status", "path": "pull:/mergeStatus", "kind": "badge", "default": false },
+        { "key": "pullReviewer", "label": "Reviewer", "path": "pull:/reviewers/0/displayName", "kind": "text", "iconPath": "pull:/reviewers/0/imageUrl", "default": false },
+        { "key": "pullClosed", "label": "Closed", "path": "pull:/closedDate", "kind": "text", "format": "relativeTime", "default": false }
+    ],
+    "tabs": [
+        {
+            "key": "description",
+            "label": "Description",
+            "kind": "body",
+            "path": "pull:/description",
+            "format": "markdown",
+            "default": true
+        }
+    ]
+}

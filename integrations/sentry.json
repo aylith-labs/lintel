@@ -1,0 +1,77 @@
+{
+    "id": "sentry",
+    "name": "Sentry",
+    "icon": "ms-appx:///IntegrationIcons/sentry.png",
+    "version": 1,
+    "cacheSeconds": 120,
+    "settings": [
+        {
+            "key": "host",
+            "label": "Host",
+            "placeholder": "sentry.example.com",
+            "default": "sentry.io",
+            "description": "sentry.io, or the host of your own Sentry. The token is only ever sent to this host.",
+            "required": true
+        }
+    ],
+    "credentials": [
+        {
+            "key": "token",
+            "label": "Auth token",
+            "description": "A personal token from Account Settings → Developer Settings → Personal Tokens, or an internal integration's token, with the event:read scope.",
+            "secret": true,
+            "required": true
+        }
+    ],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://(?<org>[a-z0-9][a-z0-9-]*)\\.sentry\\.io/issues/(?<key>\\d+)",
+            "description": "Issue links on sentry.io"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https?://[^/]+/organizations/(?<org>[^/?#%]+)/issues/(?<key>\\d+)",
+            "hostSetting": "host",
+            "description": "Issue links, the /organizations/ form"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "issue",
+            "type": "http",
+            "method": "GET",
+            "url": "https://{{settings.host}}/api/0/organizations/{{org}}/issues/{{key}}/",
+            "auth": { "type": "bearer", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "title", "label": "Title", "path": "issue:/title", "kind": "title", "default": true },
+        { "key": "status", "placement": "status", "label": "Status", "path": "issue:/status", "kind": "badge", "default": true },
+        { "key": "level", "placement": "header", "label": "Level", "path": "issue:/level", "kind": "badge", "colorPath": "issue:/level", "default": true },
+        { "key": "project", "placement": "header", "label": "Project", "path": "issue:/project/name", "kind": "text", "default": true },
+        { "key": "count", "label": "Events", "path": "issue:/count", "kind": "text", "default": true },
+        { "key": "users", "label": "Users affected", "path": "issue:/userCount", "kind": "text", "default": false },
+        { "key": "assignee", "label": "Assignee", "path": "issue:/assignedTo/name", "kind": "text", "default": false },
+        { "key": "lastSeen", "label": "Last seen", "path": "issue:/lastSeen", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "firstSeen", "label": "First seen", "path": "issue:/firstSeen", "kind": "text", "format": "relativeTime", "default": false },
+        { "key": "shortId", "label": "Short ID", "path": "issue:/shortId", "kind": "text", "default": false },
+        { "key": "priority", "label": "Priority", "path": "issue:/priority", "kind": "text", "default": false },
+        { "key": "substatus", "label": "Substatus", "path": "issue:/substatus", "kind": "text", "default": false },
+        { "key": "culprit", "label": "Where", "path": "issue:/culprit", "kind": "text", "default": false },
+        { "key": "platform", "label": "Platform", "path": "issue:/platform", "kind": "text", "default": false },
+        { "key": "release", "label": "Last release", "path": "issue:/lastRelease/shortVersion", "kind": "text", "default": false }
+    ],
+    "tabs": [
+        {
+            "key": "message",
+            "label": "Message",
+            "kind": "body",
+            "path": "issue:/metadata/value",
+            "format": "markdown",
+            "default": true
+        }
+    ]
+}

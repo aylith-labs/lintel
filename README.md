@@ -51,6 +51,7 @@ That is the whole idea. `ACME-8209` in a build log is now hoverable, and the car
 |---|---|
 | **Windows Terminal** (aylith fork) | C++/WinRT, ICU regex, `Windows.Web.Http`, credentials in the Windows vault. |
 | **Torbie** | TypeScript/Angular, JS `RegExp`, Node `https`, credentials via Electron `safeStorage`. |
+| **shefrd** | Rust, inside any terminal; `fancy-regex`, `curl`, credentials in a file only its owner can read. |
 | **shefrd** | Produces `shefrd://` addresses described by a Lintel manifest; it is not a host checked by the conformance runner. |
 
 Run `node conformance/run.mjs --torbie /path/to/torbie/tabby-links/src/integrations` to compare a

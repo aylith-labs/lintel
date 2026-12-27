@@ -1,0 +1,95 @@
+{
+    "id": "trello",
+    "name": "Trello",
+    "icon": "ms-appx:///IntegrationIcons/trello.png",
+    "version": 1,
+    "cacheSeconds": 300,
+    "settings": [],
+    "credentials": [
+        {
+            "key": "key",
+            "label": "API key",
+            "description": "Create a Power-Up at trello.com/apps/admin, then generate a key on its Trello Auth tab.",
+            "secret": true,
+            "required": true
+        },
+        {
+            "key": "token",
+            "label": "Token",
+            "description": "Open https://trello.com/1/authorize?expiration=never&scope=read&response_type=token&key=YOUR_KEY and allow it. Read access is enough.",
+            "secret": true,
+            "required": true
+        }
+    ],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://trello\\.com/c/(?<key>[A-Za-z0-9]+)",
+            "description": "Card links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "card",
+            "type": "http",
+            "method": "GET",
+            "url": "https://api.trello.com/1/cards/{{key}}?fields=name,desc,due,dueComplete,closed,dateLastActivity,labels&members=true&member_fields=fullName&board=true&board_fields=name",
+            "auth": { "type": "header", "header": "Authorization", "value": "OAuth oauth_consumer_key=\"{{credentials.key}}\", oauth_token=\"{{credentials.token}}\"" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "list",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "url": "https://api.trello.com/1/cards/{{key}}/list?fields=name",
+            "auth": { "type": "header", "header": "Authorization", "value": "OAuth oauth_consumer_key=\"{{credentials.key}}\", oauth_token=\"{{credentials.token}}\"" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "comments",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "url": "https://api.trello.com/1/cards/{{key}}/actions?filter=commentCard&limit=25",
+            "auth": { "type": "header", "header": "Authorization", "value": "OAuth oauth_consumer_key=\"{{credentials.key}}\", oauth_token=\"{{credentials.token}}\"" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "name", "label": "Name", "path": "card:/name", "kind": "title", "default": true },
+        { "key": "list", "placement": "status", "label": "List", "path": "list:/name", "kind": "badge", "default": true },
+        { "key": "board", "placement": "header", "label": "Board", "path": "card:/board/name", "kind": "text", "default": true },
+        { "key": "member", "label": "Member", "path": "card:/members/0/fullName", "kind": "text", "default": true },
+        { "key": "due", "label": "Due", "path": "card:/due", "kind": "text", "format": "date", "default": true },
+        { "key": "updated", "label": "Updated", "path": "card:/dateLastActivity", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "dueComplete", "label": "Marked complete", "path": "card:/dueComplete", "kind": "text", "default": false },
+        { "key": "closed", "label": "Archived", "path": "card:/closed", "kind": "text", "default": false },
+        { "key": "label", "label": "First label", "path": "card:/labels/0/name", "kind": "badge", "colorPath": "card:/labels/0/color", "default": false }
+    ],
+    "tabs": [
+        {
+            "key": "description",
+            "label": "Description",
+            "kind": "body",
+            "path": "card:/desc",
+            "format": "markdown",
+            "default": true
+        },
+        {
+            "key": "comments",
+            "label": "Comments",
+            "kind": "list",
+            "path": "comments:",
+            "format": "markdown",
+            "itemAuthorPath": "/memberCreator/fullName",
+            "itemBodyPath": "/data/text",
+            "itemTimePath": "/date",
+            "default": false
+        }
+    ],
+    "account": { "provider": "trello" }
+}

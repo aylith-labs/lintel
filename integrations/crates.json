@@ -1,0 +1,64 @@
+{
+    "id": "crates",
+    "name": "crates.io",
+    "icon": "ms-appx:///IntegrationIcons/crates.png",
+    "version": 1,
+    "cacheSeconds": 3600,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://crates\\.io/crates/(?<key>[A-Za-z][A-Za-z0-9_-]*)(?:/(?<version>\\d[A-Za-z0-9.+-]*))?",
+            "description": "Crate links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://docs\\.rs/(?:crate/)?(?<key>[A-Za-z][A-Za-z0-9_-]*)/(?:latest|(?<version>\\d+\\.\\d+\\.\\d+[A-Za-z0-9.+-]*))(?:[/?#]|$)",
+            "description": "Documentation links on docs.rs"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "crate",
+            "type": "http",
+            "method": "GET",
+            "url": "https://crates.io/api/v1/crates/{{key}}?include=",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "release",
+            "type": "http",
+            "method": "GET",
+            "unless": "{{version}}",
+            "url": "https://crates.io/api/v1/crates/{{key}}/{{crate:/crate/default_version}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "release",
+            "type": "http",
+            "method": "GET",
+            "when": "{{version}}",
+            "url": "https://crates.io/api/v1/crates/{{key}}/{{version}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "name", "label": "Name", "path": "crate:/crate/name", "kind": "title", "default": true },
+        { "key": "version", "placement": "status", "label": "Version", "path": "release:/version/num", "kind": "badge", "default": true },
+        { "key": "description", "label": "Description", "path": "crate:/crate/description", "kind": "multiline", "default": true },
+        { "key": "downloads", "label": "Downloads", "path": "crate:/crate/downloads", "kind": "text", "default": true },
+        { "key": "license", "label": "License", "path": "release:/version/license", "kind": "text", "default": true },
+        { "key": "publisher", "label": "Published by", "path": "release:/version/published_by/name", "kind": "text", "iconPath": "release:/version/published_by/avatar", "default": true },
+        { "key": "published", "label": "Published", "path": "release:/version/created_at", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "latest", "label": "Newest version", "path": "crate:/crate/newest_version", "kind": "text", "default": false },
+        { "key": "rust", "label": "Rust version", "path": "release:/version/rust_version", "kind": "text", "default": false },
+        { "key": "edition", "label": "Edition", "path": "release:/version/edition", "kind": "text", "default": false },
+        { "key": "yanked", "label": "Yanked", "path": "release:/version/yanked", "kind": "text", "default": false },
+        { "key": "repository", "label": "Repository", "path": "crate:/crate/repository", "kind": "text", "default": false },
+        { "key": "homepage", "label": "Homepage", "path": "crate:/crate/homepage", "kind": "text", "default": false }
+    ]
+}

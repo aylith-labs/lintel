@@ -1,0 +1,108 @@
+{
+    "id": "shortcut",
+    "name": "Shortcut",
+    "icon": "ms-appx:///IntegrationIcons/shortcut.png",
+    "version": 1,
+    "cacheSeconds": 300,
+    "settings": [
+        {
+            "key": "workspace",
+            "label": "Workspace",
+            "placeholder": "acme",
+            "description": "The name in your Shortcut links: app.shortcut.com/acme/story/142 is the workspace acme. Used to open a story ID found in output.",
+            "required": true
+        }
+    ],
+    "credentials": [
+        {
+            "key": "token",
+            "label": "API token",
+            "description": "Create one at app.shortcut.com/settings/account/api-tokens.",
+            "secret": true,
+            "required": true
+        }
+    ],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://app\\.shortcut\\.com/(?<workspace>[^/?#]+)/story/(?<key>\\d+)",
+            "description": "Story links"
+        },
+        {
+            "kind": "text",
+            "pattern": "\\bsc-(?<key>\\d{1,9})\\b",
+            "suggested": true,
+            "description": "Story IDs in output, like sc-142",
+            "link": "https://app.shortcut.com/{{settings.workspace}}/story/{{key}}"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "story",
+            "type": "http",
+            "method": "GET",
+            "url": "https://api.app.shortcut.com/api/v3/stories/{{key}}",
+            "auth": { "type": "header", "header": "Shortcut-Token", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "owner",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "when": "{{story:/owner_ids/0}}",
+            "url": "https://api.app.shortcut.com/api/v3/members/{{story:/owner_ids/0}}",
+            "auth": { "type": "header", "header": "Shortcut-Token", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "epic",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "when": "{{story:/epic_id}}",
+            "url": "https://api.app.shortcut.com/api/v3/epics/{{story:/epic_id}}",
+            "auth": { "type": "header", "header": "Shortcut-Token", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "team",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "when": "{{story:/group_id}}",
+            "url": "https://api.app.shortcut.com/api/v3/groups/{{story:/group_id}}",
+            "auth": { "type": "header", "header": "Shortcut-Token", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "name", "label": "Name", "path": "story:/name", "kind": "title", "default": true },
+        { "key": "type", "placement": "header", "label": "Type", "path": "story:/story_type", "kind": "text", "default": true },
+        { "key": "epic", "placement": "header", "label": "Epic", "path": "epic:/name", "kind": "text", "default": true },
+        { "key": "owner", "label": "Owner", "path": "owner:/profile/name", "kind": "text", "iconPath": "owner:/profile/display_icon/url", "default": true },
+        { "key": "started", "label": "Started", "path": "story:/started_at", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "completed", "label": "Completed", "path": "story:/completed_at", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "updated", "label": "Updated", "path": "story:/updated_at", "kind": "text", "format": "relativeTime", "default": false },
+        { "key": "team", "label": "Team", "path": "team:/name", "kind": "text", "default": false },
+        { "key": "estimate", "label": "Estimate", "path": "story:/estimate", "kind": "text", "default": false },
+        { "key": "deadline", "label": "Due", "path": "story:/deadline", "kind": "text", "format": "date", "default": false },
+        { "key": "blocked", "label": "Blocked", "path": "story:/blocked", "kind": "text", "default": false },
+        { "key": "label", "label": "First label", "path": "story:/labels/0/name", "kind": "text", "default": false }
+    ],
+    "tabs": [
+        {
+            "key": "description",
+            "label": "Description",
+            "kind": "body",
+            "path": "story:/description",
+            "format": "markdown",
+            "default": true
+        }
+    ],
+    "account": { "provider": "shortcut" }
+}

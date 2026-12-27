@@ -1,0 +1,57 @@
+{
+    "id": "npm",
+    "name": "npm",
+    "icon": "ms-appx:///IntegrationIcons/npm.png",
+    "version": 1,
+    "cacheSeconds": 3600,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://(?:www\\.)?npmjs\\.com/package/(?<key>(?:@[A-Za-z0-9._~-]+/)?[A-Za-z0-9._~-]+)(?:/v/(?<version>[A-Za-z0-9.+-]+))?",
+            "description": "Package links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "package",
+            "type": "http",
+            "method": "GET",
+            "unless": "{{version}}",
+            "url": "https://registry.npmjs.org/{{key}}/latest",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "package",
+            "type": "http",
+            "method": "GET",
+            "when": "{{version}}",
+            "url": "https://registry.npmjs.org/{{key}}/{{version}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "downloads",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "url": "https://api.npmjs.org/downloads/point/last-week/{{key}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "name", "label": "Name", "path": "package:/name", "kind": "title", "default": true },
+        { "key": "version", "placement": "status", "label": "Version", "path": "package:/version", "kind": "badge", "default": true },
+        { "key": "deprecated", "placement": "header", "label": "Deprecated", "path": "package:/deprecated", "kind": "badge", "color": "#c0392b", "default": true },
+        { "key": "description", "label": "Description", "path": "package:/description", "kind": "multiline", "default": true },
+        { "key": "downloads", "label": "Weekly downloads", "path": "downloads:/downloads", "kind": "text", "default": true },
+        { "key": "license", "label": "License", "path": "package:/license", "kind": "text", "default": true },
+        { "key": "publisher", "label": "Published by", "path": "package:/_npmUser/name", "kind": "text", "default": false },
+        { "key": "homepage", "label": "Homepage", "path": "package:/homepage", "kind": "text", "default": false },
+        { "key": "node", "label": "Node.js", "path": "package:/engines/node", "kind": "text", "default": false },
+        { "key": "size", "label": "Unpacked size in bytes", "path": "package:/dist/unpackedSize", "kind": "text", "default": false }
+    ]
+}

@@ -1,0 +1,66 @@
+{
+    "id": "asana",
+    "name": "Asana",
+    "icon": "ms-appx:///IntegrationIcons/asana.png",
+    "version": 1,
+    "cacheSeconds": 300,
+    "settings": [],
+    "credentials": [
+        {
+            "key": "token",
+            "label": "Personal access token",
+            "description": "Create one in the developer console at app.asana.com/0/my-apps.",
+            "secret": true,
+            "required": true
+        }
+    ],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://app\\.asana\\.com/0/\\d+/(?<key>\\d+)",
+            "description": "Task links, the older /0/ form"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://app\\.asana\\.com/1/\\d+/(?:[^?#]*/)?task/(?<key>\\d+)",
+            "description": "Task links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "task",
+            "type": "http",
+            "method": "GET",
+            "url": "https://app.asana.com/api/1.0/tasks/{{key}}?opt_fields=name,notes,completed_at,created_at,modified_at,due_on,num_subtasks,approval_status,assignee.name,assignee.photo.image_60x60,created_by.name,parent.name,memberships.project.name,memberships.section.name,tags.name",
+            "auth": { "type": "bearer", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "name", "label": "Name", "path": "task:/data/name", "kind": "title", "default": true },
+        { "key": "section", "placement": "status", "label": "Section", "path": "task:/data/memberships/0/section/name", "kind": "badge", "default": true },
+        { "key": "project", "placement": "header", "label": "Project", "path": "task:/data/memberships/0/project/name", "kind": "text", "default": true },
+        { "key": "parent", "placement": "header", "label": "Parent", "path": "task:/data/parent/name", "kind": "text", "default": false },
+        { "key": "assignee", "label": "Assignee", "path": "task:/data/assignee/name", "kind": "text", "iconPath": "task:/data/assignee/photo/image_60x60", "default": true },
+        { "key": "due", "label": "Due", "path": "task:/data/due_on", "kind": "text", "default": true },
+        { "key": "completed", "label": "Completed", "path": "task:/data/completed_at", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "updated", "label": "Updated", "path": "task:/data/modified_at", "kind": "text", "format": "relativeTime", "default": false },
+        { "key": "created", "label": "Created", "path": "task:/data/created_at", "kind": "text", "format": "relativeTime", "default": false },
+        { "key": "creator", "label": "Created by", "path": "task:/data/created_by/name", "kind": "text", "default": false },
+        { "key": "approval", "label": "Approval", "path": "task:/data/approval_status", "kind": "badge", "default": false },
+        { "key": "subtasks", "label": "Subtasks", "path": "task:/data/num_subtasks", "kind": "text", "default": false },
+        { "key": "tag", "label": "First tag", "path": "task:/data/tags/0/name", "kind": "text", "default": false }
+    ],
+    "tabs": [
+        {
+            "key": "description",
+            "label": "Description",
+            "kind": "body",
+            "path": "task:/data/notes",
+            "format": "markdown",
+            "default": true
+        }
+    ],
+    "account": { "provider": "asana" }
+}

@@ -1,0 +1,122 @@
+{
+    "id": "bitbucket",
+    "name": "Bitbucket",
+    "icon": "ms-appx:///IntegrationIcons/bitbucket.png",
+    "version": 1,
+    "cacheSeconds": 300,
+    "settings": [],
+    "credentials": [
+        {
+            "key": "email",
+            "label": "Account email",
+            "description": "The Atlassian account the API token belongs to.",
+            "secret": false,
+            "required": true
+        },
+        {
+            "key": "token",
+            "label": "API token",
+            "description": "Create an API token with scopes for Bitbucket at id.atlassian.com → Security → API tokens, with read:pullrequest:bitbucket and read:repository:bitbucket.",
+            "secret": true,
+            "required": true
+        }
+    ],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://bitbucket\\.org/(?<workspace>[^/?#%]+)/(?<repo>[^/?#%]+)/pull-requests/(?<key>\\d+)",
+            "description": "Pull request links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://bitbucket\\.org/(?<workspace>[^/?#%]+)/(?<repo>[^/?#%]+)/commits/(?<sha>[0-9a-f]{7,40})",
+            "description": "Commit links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "pull",
+            "type": "http",
+            "method": "GET",
+            "when": "{{key}}",
+            "url": "https://api.bitbucket.org/2.0/repositories/{{workspace}}/{{repo}}/pullrequests/{{key}}",
+            "auth": { "type": "basic", "user": "{{credentials.email}}", "password": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "commit",
+            "type": "http",
+            "method": "GET",
+            "when": "{{sha}}",
+            "url": "https://api.bitbucket.org/2.0/repositories/{{workspace}}/{{repo}}/commit/{{sha}}",
+            "auth": { "type": "basic", "user": "{{credentials.email}}", "password": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "comments",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "when": "{{key}}",
+            "url": "https://api.bitbucket.org/2.0/repositories/{{workspace}}/{{repo}}/pullrequests/{{key}}/comments?pagelen=25&sort=-created_on",
+            "auth": { "type": "basic", "user": "{{credentials.email}}", "password": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fieldGroups": [
+        {
+            "key": "details",
+            "label": "Details",
+            "fields": [ "title", "state", "repository", "author", "source", "target", "updated", "created", "commentCount", "taskCount", "closedBy" ]
+        },
+        {
+            "key": "commit",
+            "label": "Commit",
+            "fields": [ "message", "commitRepository", "commitAuthor", "commitAuthorRaw", "committed", "commitSha" ]
+        }
+    ],
+    "fields": [
+        { "key": "title", "label": "Title", "path": "pull:/title", "kind": "title", "default": true },
+        { "key": "state", "placement": "status", "label": "State", "path": "pull:/state", "kind": "badge", "default": true },
+        { "key": "repository", "placement": "header", "label": "Repository", "path": "pull:/destination/repository/full_name", "kind": "text", "default": true },
+        { "key": "author", "label": "Author", "path": "pull:/author/display_name", "kind": "text", "iconPath": "pull:/author/links/avatar/href", "default": true },
+        { "key": "source", "label": "Branch", "path": "pull:/source/branch/name", "kind": "text", "default": true },
+        { "key": "target", "label": "Into", "path": "pull:/destination/branch/name", "kind": "text", "default": true },
+        { "key": "updated", "label": "Updated", "path": "pull:/updated_on", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "created", "label": "Created", "path": "pull:/created_on", "kind": "text", "format": "relativeTime", "default": false },
+        { "key": "commentCount", "label": "Comments", "path": "pull:/comment_count", "kind": "text", "default": false },
+        { "key": "taskCount", "label": "Open tasks", "path": "pull:/task_count", "kind": "text", "default": false },
+        { "key": "closedBy", "label": "Closed by", "path": "pull:/closed_by/display_name", "kind": "text", "iconPath": "pull:/closed_by/links/avatar/href", "default": false },
+        { "key": "message", "label": "Message", "path": "commit:/message", "kind": "title", "default": true },
+        { "key": "commitRepository", "placement": "header", "label": "Repository", "path": "commit:/repository/full_name", "kind": "text", "default": true },
+        { "key": "commitAuthor", "label": "Author", "path": "commit:/author/user/display_name", "kind": "text", "iconPath": "commit:/author/user/links/avatar/href", "default": true },
+        { "key": "commitAuthorRaw", "label": "Author as committed", "path": "commit:/author/raw", "kind": "text", "default": false },
+        { "key": "committed", "label": "Committed", "path": "commit:/date", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "commitSha", "label": "Commit", "path": "commit:/hash", "kind": "text", "default": true }
+    ],
+    "tabs": [
+        {
+            "key": "description",
+            "label": "Description",
+            "kind": "body",
+            "path": "pull:/summary/raw",
+            "format": "markdown",
+            "default": true
+        },
+        {
+            "key": "comments",
+            "label": "Comments",
+            "kind": "list",
+            "path": "comments:/values",
+            "format": "markdown",
+            "itemAuthorPath": "/user/display_name",
+            "itemAvatarPath": "/user/links/avatar/href",
+            "itemBodyPath": "/content/raw",
+            "itemTimePath": "/created_on",
+            "default": false
+        }
+    ]
+}

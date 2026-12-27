@@ -1,0 +1,74 @@
+{
+    "id": "clickup",
+    "name": "ClickUp",
+    "icon": "ms-appx:///IntegrationIcons/clickup.png",
+    "version": 1,
+    "cacheSeconds": 300,
+    "settings": [],
+    "credentials": [
+        {
+            "key": "token",
+            "label": "Personal API token",
+            "description": "Starts with pk_. Generate it in ClickUp under Settings → Apps → API Token.",
+            "secret": true,
+            "required": true
+        }
+    ],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://app\\.clickup\\.com/t/(?:\\d+/)?(?<key>[a-z0-9]+)/?(?:[?#]|$)",
+            "description": "Task links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://app\\.clickup\\.com/t/(?<team>\\d+)/(?<key>[A-Z][A-Z0-9_]*-\\d+)",
+            "description": "Task links with a custom ID"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "task",
+            "type": "http",
+            "method": "GET",
+            "unless": "{{team}}",
+            "url": "https://api.clickup.com/api/v2/task/{{key}}?include_markdown_description=true",
+            "auth": { "type": "header", "header": "Authorization", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "task",
+            "type": "http",
+            "method": "GET",
+            "when": "{{team}}",
+            "url": "https://api.clickup.com/api/v2/task/{{key}}?include_markdown_description=true&custom_task_ids=true&team_id={{team}}",
+            "auth": { "type": "header", "header": "Authorization", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "name", "label": "Name", "path": "task:/name", "kind": "title", "default": true },
+        { "key": "status", "placement": "status", "label": "Status", "path": "task:/status/status", "kind": "badge", "default": true },
+        { "key": "priority", "placement": "header", "label": "Priority", "path": "task:/priority/priority", "kind": "badge", "colorPath": "task:/priority/color", "default": true },
+        { "key": "list", "placement": "header", "label": "List", "path": "task:/list/name", "kind": "text", "default": true },
+        { "key": "assignee", "label": "Assignee", "path": "task:/assignees/0/username", "kind": "text", "iconPath": "task:/assignees/0/profilePicture", "default": true },
+        { "key": "customId", "label": "Custom ID", "path": "task:/custom_id", "kind": "text", "default": false },
+        { "key": "folder", "label": "Folder", "path": "task:/folder/name", "kind": "text", "default": false },
+        { "key": "tag", "label": "First tag", "path": "task:/tags/0/name", "kind": "text", "default": false },
+        { "key": "points", "label": "Points", "path": "task:/points", "kind": "text", "default": false },
+        { "key": "creator", "label": "Created by", "path": "task:/creator/username", "kind": "text", "iconPath": "task:/creator/profilePicture", "default": false }
+    ],
+    "tabs": [
+        {
+            "key": "description",
+            "label": "Description",
+            "kind": "body",
+            "path": "task:/markdown_description",
+            "format": "markdown",
+            "default": true
+        }
+    ],
+    "account": { "provider": "clickup" }
+}

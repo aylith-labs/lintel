@@ -1,0 +1,175 @@
+{
+    "id": "gitlab",
+    "name": "GitLab",
+    "icon": "ms-appx:///IntegrationIcons/gitlab.png",
+    "version": 1,
+    "cacheSeconds": 300,
+    "settings": [
+        {
+            "key": "host",
+            "label": "Host",
+            "placeholder": "gitlab.example.com",
+            "default": "gitlab.com",
+            "description": "gitlab.com, or the host of your own GitLab. The token is only ever sent to this host.",
+            "required": true
+        }
+    ],
+    "credentials": [
+        {
+            "key": "token",
+            "label": "Personal access token",
+            "description": "Optional for public projects; comments always need it. Create one under Preferences → Access tokens with the read_api scope.",
+            "secret": true,
+            "required": false
+        }
+    ],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https?://[^/]+/(?<project>[A-Za-z0-9_][A-Za-z0-9_./-]*)/-/(?<ismr>merge_requests)/(?<key>\\d+)",
+            "hostSetting": "host",
+            "description": "Merge request links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https?://[^/]+/(?<project>[A-Za-z0-9_][A-Za-z0-9_./-]*)/-/(?<isissue>issues|work_items)/(?<key>\\d+)",
+            "hostSetting": "host",
+            "description": "Issue links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https?://[^/]+/(?<project>[A-Za-z0-9_][A-Za-z0-9_./-]*)/-/commit/(?<sha>[0-9a-f]{7,40})",
+            "hostSetting": "host",
+            "description": "Commit links"
+        },
+        {
+            "kind": "text",
+            "pattern": "(?<![\\w/.-])(?<project>(?<group>[A-Za-z0-9_][A-Za-z0-9_.-]*)/(?<repo>[A-Za-z0-9_][A-Za-z0-9_.-]*))(?<ismr>!)(?<key>\\d+)\\b",
+            "suggested": true,
+            "description": "Merge requests (group/project!number)",
+            "link": "https://{{settings.host}}/{{group}}/{{repo}}/-/merge_requests/{{key}}"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "item",
+            "type": "http",
+            "method": "GET",
+            "when": "{{ismr}}",
+            "url": "https://{{settings.host}}/api/v4/projects/{{project}}/merge_requests/{{key}}",
+            "auth": { "type": "bearer", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "item",
+            "type": "http",
+            "method": "GET",
+            "when": "{{isissue}}",
+            "url": "https://{{settings.host}}/api/v4/projects/{{project}}/issues/{{key}}",
+            "auth": { "type": "bearer", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "commit",
+            "type": "http",
+            "method": "GET",
+            "when": "{{sha}}",
+            "url": "https://{{settings.host}}/api/v4/projects/{{project}}/repository/commits/{{sha}}",
+            "auth": { "type": "bearer", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "comments",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "when": "{{ismr}}",
+            "url": "https://{{settings.host}}/api/v4/projects/{{project}}/merge_requests/{{key}}/notes?activity_filter=only_comments&per_page=25",
+            "auth": { "type": "bearer", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "comments",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "when": "{{isissue}}",
+            "url": "https://{{settings.host}}/api/v4/projects/{{project}}/issues/{{key}}/notes?activity_filter=only_comments&per_page=25",
+            "auth": { "type": "bearer", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fieldGroups": [
+        {
+            "key": "details",
+            "label": "Details",
+            "fields": [ "title", "state", "reference", "author", "assignee", "pipeline", "updated", "reviewer", "source", "target", "mergeStatus", "merged", "milestone", "label", "due", "commentCount" ]
+        },
+        {
+            "key": "commit",
+            "label": "Commit",
+            "fields": [ "commitTitle", "commitPipeline", "commitSha", "commitAuthor", "committed", "commitAdditions", "commitDeletions" ]
+        }
+    ],
+    "fields": [
+        { "key": "title", "label": "Title", "path": "item:/title", "kind": "title", "default": true },
+        { "key": "state", "placement": "status", "label": "State", "path": "item:/state", "kind": "badge", "default": true },
+        { "key": "reference", "placement": "header", "label": "Reference", "path": "item:/references/full", "kind": "text", "default": true },
+        { "key": "author", "label": "Author", "path": "item:/author/name", "kind": "text", "iconPath": "item:/author/avatar_url", "default": true },
+        { "key": "assignee", "label": "Assignee", "path": "item:/assignees/0/name", "kind": "text", "iconPath": "item:/assignees/0/avatar_url", "default": true },
+        { "key": "pipeline", "label": "Pipeline", "path": "item:/head_pipeline/status", "kind": "badge", "colorPath": "item:/head_pipeline/status", "default": true },
+        { "key": "updated", "label": "Updated", "path": "item:/updated_at", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "reviewer", "label": "Reviewer", "path": "item:/reviewers/0/name", "kind": "text", "iconPath": "item:/reviewers/0/avatar_url", "default": false },
+        { "key": "source", "label": "Branch", "path": "item:/source_branch", "kind": "text", "default": false },
+        { "key": "target", "label": "Into", "path": "item:/target_branch", "kind": "text", "default": false },
+        { "key": "mergeStatus", "label": "Merge status", "path": "item:/detailed_merge_status", "kind": "badge", "default": false },
+        { "key": "merged", "label": "Merged", "path": "item:/merged_at", "kind": "text", "format": "relativeTime", "default": false },
+        { "key": "milestone", "label": "Milestone", "path": "item:/milestone/title", "kind": "text", "default": false },
+        { "key": "label", "label": "First label", "path": "item:/labels/0", "kind": "text", "default": false },
+        { "key": "due", "label": "Due", "path": "item:/due_date", "kind": "text", "default": false },
+        { "key": "commentCount", "label": "Comments", "path": "item:/user_notes_count", "kind": "text", "default": false },
+        { "key": "commitTitle", "label": "Title", "path": "commit:/title", "kind": "title", "default": true },
+        { "key": "commitPipeline", "placement": "status", "label": "Pipeline", "path": "commit:/last_pipeline/status", "kind": "badge", "colorPath": "commit:/last_pipeline/status", "default": true },
+        { "key": "commitSha", "placement": "header", "label": "Commit", "path": "commit:/short_id", "kind": "text", "default": true },
+        { "key": "commitAuthor", "label": "Author", "path": "commit:/author_name", "kind": "text", "default": true },
+        { "key": "committed", "label": "Committed", "path": "commit:/committed_date", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "commitAdditions", "label": "Added", "path": "commit:/stats/additions", "kind": "text", "default": true },
+        { "key": "commitDeletions", "label": "Removed", "path": "commit:/stats/deletions", "kind": "text", "default": true }
+    ],
+    "tabs": [
+        {
+            "key": "description",
+            "label": "Description",
+            "kind": "body",
+            "path": "item:/description",
+            "format": "markdown",
+            "default": true
+        },
+        {
+            "key": "message",
+            "label": "Message",
+            "kind": "body",
+            "path": "commit:/message",
+            "format": "markdown",
+            "default": true
+        },
+        {
+            "key": "comments",
+            "label": "Comments",
+            "kind": "list",
+            "path": "comments:",
+            "format": "markdown",
+            "itemAuthorPath": "/author/name",
+            "itemAvatarPath": "/author/avatar_url",
+            "itemBodyPath": "/body",
+            "itemTimePath": "/created_at",
+            "default": false
+        }
+    ],
+    "account": { "provider": "gitlab" }
+}

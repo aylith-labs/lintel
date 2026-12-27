@@ -1,0 +1,113 @@
+{
+    "id": "datadog",
+    "name": "Datadog",
+    "icon": "ms-appx:///IntegrationIcons/datadog.png",
+    "version": 1,
+    "cacheSeconds": 60,
+    "settings": [
+        {
+            "key": "host",
+            "label": "Site host",
+            "placeholder": "us5.datadoghq.com",
+            "default": "app.datadoghq.com",
+            "description": "The host in your Datadog links, such as app.datadoghq.com, us5.datadoghq.com or app.datadoghq.eu.",
+            "required": true
+        },
+        {
+            "key": "apiHost",
+            "label": "API host",
+            "placeholder": "api.us5.datadoghq.com",
+            "default": "api.datadoghq.com",
+            "description": "api. and your Datadog site, such as api.datadoghq.com, api.us5.datadoghq.com or api.datadoghq.eu. The token is only ever sent to this host.",
+            "required": true
+        }
+    ],
+    "credentials": [
+        {
+            "key": "token",
+            "label": "Personal access token",
+            "description": "Create one under Personal Settings → Access Tokens with the monitors_read and dashboards_read scopes.",
+            "secret": true,
+            "required": true
+        }
+    ],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://[^/]+/monitors/(?<monitor>\\d+)",
+            "hostSetting": "host",
+            "description": "Monitor links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://[^/]+/dashboard/(?<dashboard>[a-z0-9]+-[a-z0-9]+-[a-z0-9]+)",
+            "hostSetting": "host",
+            "description": "Dashboard links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "monitor",
+            "type": "http",
+            "method": "GET",
+            "when": "{{monitor}}",
+            "url": "https://{{settings.apiHost}}/api/v1/monitor/{{monitor}}",
+            "auth": { "type": "bearer", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "dashboard",
+            "type": "http",
+            "method": "GET",
+            "when": "{{dashboard}}",
+            "url": "https://{{settings.apiHost}}/api/v1/dashboard/{{dashboard}}",
+            "auth": { "type": "bearer", "value": "{{credentials.token}}" },
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fieldGroups": [
+        {
+            "key": "monitor",
+            "label": "Monitor",
+            "fields": [ "name", "state", "type", "priority", "query", "creator", "modified", "tag" ]
+        },
+        {
+            "key": "dashboard",
+            "label": "Dashboard",
+            "fields": [ "dashboardTitle", "dashboardAuthor", "dashboardModified" ]
+        }
+    ],
+    "fields": [
+        { "key": "name", "label": "Name", "path": "monitor:/name", "kind": "title", "default": true },
+        { "key": "state", "placement": "status", "label": "State", "path": "monitor:/overall_state", "kind": "badge", "default": true },
+        { "key": "type", "placement": "header", "label": "Type", "path": "monitor:/type", "kind": "text", "default": true },
+        { "key": "priority", "placement": "header", "label": "Priority", "path": "monitor:/priority", "kind": "text", "default": true },
+        { "key": "query", "label": "Query", "path": "monitor:/query", "kind": "text", "default": true },
+        { "key": "creator", "label": "Created by", "path": "monitor:/creator/name", "kind": "text", "default": true },
+        { "key": "modified", "label": "Updated", "path": "monitor:/modified", "kind": "text", "format": "relativeTime", "default": false },
+        { "key": "tag", "label": "First tag", "path": "monitor:/tags/0", "kind": "text", "default": false },
+        { "key": "dashboardTitle", "label": "Title", "path": "dashboard:/title", "kind": "title", "default": true },
+        { "key": "dashboardAuthor", "label": "Author", "path": "dashboard:/author_name", "kind": "text", "default": true },
+        { "key": "dashboardModified", "label": "Updated", "path": "dashboard:/modified_at", "kind": "text", "format": "relativeTime", "default": true }
+    ],
+    "tabs": [
+        {
+            "key": "message",
+            "label": "Message",
+            "kind": "body",
+            "path": "monitor:/message",
+            "format": "markdown",
+            "default": true
+        },
+        {
+            "key": "description",
+            "label": "Description",
+            "kind": "body",
+            "path": "dashboard:/description",
+            "format": "markdown",
+            "default": true
+        }
+    ]
+}

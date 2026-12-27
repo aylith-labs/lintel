@@ -227,6 +227,7 @@ ${codeBlock(JSON.stringify(exampleMatcher, null, 2), "json", { title: "integrati
 <tr><th>Host</th><th>Built on</th></tr>
 <tr><td><strong>Windows Terminal</strong> <span class="mono-sm">(aylith fork)</span></td><td>C++/WinRT, ICU regex, credentials in the Windows vault</td></tr>
 <tr><td><strong>Torbie</strong></td><td>TypeScript/Angular, JS <code>RegExp</code>, credentials via Electron <code>safeStorage</code></td></tr>
+<tr><td><strong>shefrd</strong></td><td>Rust, inside any terminal, <code>fancy-regex</code>, credentials in a file only its owner can read</td></tr>
 <tr><td><strong>shefrd</strong></td><td>Rust &mdash; the multiplexer's own hover and click surface</td></tr>
 </table></div>
 

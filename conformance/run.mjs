@@ -149,7 +149,7 @@ for (const preset of presets) {
 
 // A divergence that is written down is a decision; one merely tolerated is
 // drift. Anything not in allowances.json fails.
-const allowances = readJson(join(ROOT, "conformance", "allowances.json")).hosts;
+const { hosts: allowances, omits = {} } = readJson(join(ROOT, "conformance", "allowances.json"));
 
 const HOSTS = [
 	{
@@ -161,6 +161,11 @@ const HOSTS = [
 		name: "Torbie",
 		flag: "--torbie",
 		dir: "/mnt/c/Users/user/projects/tabby/tabby-links/src/integrations",
+	},
+	{
+		name: "shefrd",
+		flag: "--shefrd",
+		dir: "/home/user/projects/shefrd/src/lintel/integrations",
 	},
 ];
 
@@ -189,9 +194,11 @@ for (const host of HOSTS) {
 	}
 	checkedHosts++;
 	const failuresBeforeHost = failures.length;
+	const leftOut = omits[host.name]?.manifests ?? [];
 	for (const [id] of manifests) {
 		const there = join(host.dir, `${id}.json`);
 		if (!existsSync(there)) {
+			if (leftOut.includes(`${id}.json`)) continue;
 			fail(`${host.name}: does not ship ${id}.json`);
 			continue;
 		}
@@ -213,6 +220,7 @@ for (const host of HOSTS) {
 			notes.push(`${host.name}: ${id}.json differs at ${keys.join(", ")} -- allowed: ${allowed.reason.split(".")[0]}.`);
 		}
 	}
+	if (leftOut.length) notes.push(`${host.name}: may leave out ${leftOut.length} manifests -- ${omits[host.name].reason.split(".")[0]}.`);
 	if (failures.length === failuresBeforeHost) notes.push(`${host.name}: checked ${manifests.size} manifests at ${host.dir}`);
 }
 
