@@ -20,9 +20,15 @@
         "icon": {
             "type": "string"
         },
+        "lintel": {
+            "type": "integer",
+            "const": 1,
+            "description": "The major version of the Lintel standard. Absent means 1."
+        },
         "version": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "The manifest's own revision."
         },
         "cacheSeconds": {
             "type": "number"

@@ -18,9 +18,12 @@ An **author** is whoever writes one.
 
 ## 2. Versioning
 
-- A manifest carries `"version"`, an integer. Version 1 is this document.
+- A manifest **MAY** carry `"lintel"`, an integer: the major version of this standard it is written
+  for. Absent means 1, which is this document.
+- `"version"` is the manifest's own revision, an integer its author raises when it changes. It says
+  nothing about the standard, and a host **MUST NOT** refuse a manifest over it.
 - A host **MUST** ignore keys it does not recognise, at every level.
-- A host **MUST** refuse a manifest whose `version` names a major it does not implement, and
+- A host **MUST** refuse a manifest whose `lintel` names a major it does not implement, and
   **MUST** say so rather than partially loading it.
 - A key added within a major version **MUST** be optional, and its absence **MUST** mean what the
   behaviour was before it existed.
@@ -49,7 +52,8 @@ registry can be a layer above one later.
 | `id` | string, **required** | Unique. A manifest with no `id` is invalid. |
 | `name` | string | Display name. Defaults to `id`. |
 | `icon` | string | A URI. Hosts resolve their own built-in names; a third-party manifest **SHOULD** use `https:`, `data:` or `file:`. |
-| `version` | integer | See [§2](#2-versioning). |
+| `lintel` | integer | The standard's major version. Defaults to 1. See [§2](#2-versioning). |
+| `version` | integer | The manifest's own revision. See [§2](#2-versioning). |
 | `cacheSeconds` | number | How long a fetched result is cached per match. Negative clamps to 0. |
 | `settings` | array | Non-secret configuration. Stored wherever the host stores settings. |
 | `credentials` | array | Secret configuration. **MUST NOT** be stored with settings. |
@@ -77,6 +81,14 @@ registry can be a layer above one later.
 **Matching semantics.** A host **MUST** apply a `text` matcher to the matched run as a whole — the
 run either is the reference or it is not. A host **MUST** search a `link` matcher within the URI. An
 author anchoring a text pattern is therefore writing something already implied.
+
+**Pattern dialect.** Hosts compile patterns with different engines (JavaScript, ICU, Rust), so a
+pattern **MUST** keep to what they share: character classes, groups, alternation, greedy and lazy
+quantifiers, anchors, `(?<name>…)` groups, lookahead, and fixed-length lookbehind. Matching is
+case-sensitive with no flags. Engines differ on whether `\d`, `\w` and `\b` take in other scripts
+than ASCII, so an author who depends on either writes the class out. A host **MUST** bound the work
+one match may do, and treats a pattern that exceeds the bound as not matching: a slow pattern must
+never hold up drawing.
 
 **`open`.** Some references are not usefully *opened*. A multiplexer pane id names a pane to bring
 to the front; a page describing that pane is a consolation prize. `open` names an `actions` entry of
