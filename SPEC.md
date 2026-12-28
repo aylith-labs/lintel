@@ -129,6 +129,28 @@ Actions are HTTP. A `command` action is deliberately absent: a fetch step runs a
 *read*, under a pipeline the user triggered by hovering, and letting a manifest run one to *write*
 is a different risk that [§10](#10-capabilities-and-consent) has not yet answered.
 
+| Key | Type | Meaning |
+|---|---|---|
+| `key`, `label` | string | `key` is **required**, and what a matcher's `open` names. |
+| `url`, `method`, `headers`, `body`, `auth`, `timeoutMs`, `allowUntrustedCertificate` | | As in a fetch step. |
+| `optionsPath` | path | `choice` only. The list to choose from, as `stepId:/pointer`. |
+| `optionIdPath`, `optionLabelPath` | pointer | Into one option: what `{{choice}}` becomes, and its name. |
+| `optionBadgePath`, `optionColorPath` | pointer | Into one option: the state it leads to, and that state's colour. |
+| `optionTargetIdPath`, `currentStatePath` | pointer, path | The state an option leads to and the one the thing is in. Where they are equal the host marks the option as the current one. |
+| `optionFieldsPath` | pointer | Into one option: the fields it takes. One that is `required` with no `hasDefaultValue` cannot be left out. |
+
+- A host **MUST NOT** send an action's request unless the user pressed that action, or clicked a
+  match whose `open` names it, and **MUST** send it at most once for each press. A request that timed
+  out may have been carried out, so it is not sent again.
+- An action needs a `2xx` status and no more. Many services answer a change with an empty body.
+- A host **MUST NOT** follow an action's redirect. The change may already have been made.
+- Afterwards, whether it worked or failed, a host **SHOULD** drop the cached result for that match, and
+  **MAY** drop the integration's others, which can show the same thing.
+- A host **SHOULD** ask for a choice's options when the user presses it, not when the card opens. They
+  depend on the state the thing is in now, and most cards are read and never acted on.
+- An option that needs fields the host cannot ask for **SHOULD** open the match's link instead.
+- An action of a manifest the user installed **SHOULD** be off until the user turns it on.
+
 ## 8. Templates and paths
 
 Every templated string is expanded with mustache-style `{{…}}` substitutions:
@@ -146,6 +168,8 @@ Every templated string is expanded with mustache-style `{{…}}` substitutions:
   is what makes `when`/`unless` work as presence tests.
 - Only *data* values — capture groups and step results — are percent-encoded, and only inside a
   step's `url`. A setting that is a whole scheme and host **MUST** survive unescaped.
+- In a `body` that is JSON, a host **MUST** escape every value as JSON text. A value that could close
+  its own quotes could add to the request.
 - Paths are RFC 6901 JSON pointers with one extension: a negative index counts from the end, so
   `/messages/-1/text` is the last message.
 - With more than one fetch step, an unqualified pointer resolves against whichever step ran last and
