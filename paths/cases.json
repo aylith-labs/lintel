@@ -343,5 +343,160 @@
       "nextgen.example.lan"
     ],
     "remote": false
+  },
+  {
+    "uncPath": "//?/C:/../UNC/server.example/share/x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "\\\\?/C:/../UNC/server.example/share/x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "\\\\?\\C:\\..\\UNC\\server.example\\share\\x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "//?/C:/a/../../UNC/server.example/share/x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "//?/UNC/localhost/../server.example/share/x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "//?/UNC/wsl.localhost/../server.example/share/x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "//?/UNC/wsl.localhost/Ubuntu/../../server.example/share/x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "//?/C:/../GLOBALROOT/Device/Mup/server.example/share/x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "\\\\?\\GLOBALROOT\\Device\\Mup\\server.example\\share\\x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "\\\\.\\UNC\\server.example\\share\\x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "//./C:/../UNC/server.example/share/x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "\\??\\UNC\\server.example\\share\\x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "/??/UNC/server.example/share/x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "//?/C:/.. /UNC/server.example/share/x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "//?/C:/.../UNC/server.example/share/x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "\\\\localhost\\..\\server.example\\share\\x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "\\\\localhost\\\\..\\server.example\\share\\x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "//wsl.localhost/../server.example/share/x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "//../server.example/share/x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "\\/server.example/share/x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "\\\\localhost.\\share\\x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "\\\\localhost \\share\\x.md",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "//?",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "C:\\x.md\u0000.txt",
+    "localNames": [],
+    "remote": true
+  },
+  {
+    "uncPath": "\\\\wsl.localhost\\Ubuntu\\home\\..\\etc\\hosts",
+    "localNames": [],
+    "remote": false
+  },
+  {
+    "uncPath": "\\\\wsl.localhost\\Ubuntu\\..\\..\\server.example\\x",
+    "localNames": [],
+    "remote": false
+  },
+  {
+    "uncPath": "\\\\localhost\\c$\\a..b\\x.md",
+    "localNames": [],
+    "remote": false
+  },
+  {
+    "uncPath": "//?/C:/Users/..x/a.md",
+    "localNames": [],
+    "remote": false
+  },
+  {
+    "uncPath": "C:/../../UNC/server.example/share/x.md",
+    "localNames": [],
+    "remote": false
+  },
+  {
+    "uncPath": "/etc/../srv/x.md",
+    "localNames": [],
+    "remote": false
+  },
+  {
+    "uncPath": "..\\x.md",
+    "localNames": [],
+    "remote": false
   }
 ]

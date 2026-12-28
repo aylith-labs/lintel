@@ -48,10 +48,22 @@ export function fileHostKind (host: string, localNames: readonly string[] = []):
     if (!name || ['localhost', '127.0.0.1', '::1'].includes(name) || localNames.some(local => local.toLowerCase() === name)) return 'local'
     return name === 'wsl$' || name === 'wsl.localhost' ? 'wsl' : 'remote'
 }
-/** A \\server\... or //server/... path on another machine, the \\.\ device namespace included. Never touched without a click. */
+/**
+ * A \\server\... or //server/... path on another machine, the \\.\ device namespace included. Never touched without a click.
+ * Windows resolves ".." before it opens a path, so //?/C:/../UNC/server/share is a file on "server": a ".." that can leave
+ * the drive or the server counts as remote. This only sees the text. A host on Windows also asks it about the resolved path,
+ * since a relative one may be in a working directory on another machine.
+ */
 export function isRemoteUncPath (path: string, localNames: readonly string[] = []): boolean {
+    if (path.includes('\0')) return true // what opens it stops there
+    if (/^[\\/]\?\?[\\/]/.test(path)) return true // \??\ is the kernel's spelling of \\?\, and is opened as it is
     if (!/^[\\/]{2}/.test(path)) return false
     let rest = path.slice(2)
+    // Also with the dots and spaces after it that some layers of Windows drop. A share cannot be
+    // left, so after \\server\share a ".." stays on that server.
+    const parts = rest.split(/[\\/]/).filter(Boolean)
+    const parent = parts.findIndex(part => /^\.\.[. ]*$/.test(part))
+    if (parent >= 0 && (parent < 2 || /^[?.]/.test(rest))) return true
     if (/^\?[\\/]/.test(rest)) {
         rest = rest.slice(2)
         if (/^[a-z]:/i.test(rest)) return false

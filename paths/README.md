@@ -31,7 +31,12 @@ budget. Paths are data, never shell command text.
    connection to whatever machine a program in the terminal chose to print.
    `fileHostKind` / `ClassifyFileHost` say which kind a host is, and
    `isRemoteUncPath` / `IsRemoteUncPath` say whether a UNC path is on another
-   machine. Empty, `localhost`, `127.0.0.1`, `::1` and the names the host supplies
+   machine. Windows resolves `..` before it opens a path, so `//?/C:/../UNC/server/share`
+   is a file on `server`; the check answers "remote" for a `..` that can leave the drive or
+   the server, and for the `\??\` prefix. It sees only the text, so a host on Windows asks
+   it about the path as printed **and** about what `GetFullPathNameW` makes of it, and takes
+   a path that cannot be resolved for remote. A symbolic link to another machine is not
+   seen by either. Empty, `localhost`, `127.0.0.1`, `::1` and the names the host supplies
    for itself are local; `wsl$` and `wsl.localhost` are WSL; everything else is
    remote. A remote path is previewed only through a remote reader (SPEC.md, "Host
    file-preview capability"), and only when the pane is known to be on that machine.
