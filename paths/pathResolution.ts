@@ -58,6 +58,8 @@ export function isRemoteUncPath (path: string, localNames: readonly string[] = [
     if (path.includes('\0')) return true // what opens it stops there
     if (/^[\\/]\?\?[\\/]/.test(path)) return true // \??\ is the kernel's spelling of \\?\, and is opened as it is
     if (!/^[\\/]{2}/.test(path)) return false
+    // After exactly \\?\ a "/" is a letter like any other, so "localhost/x" is one name there.
+    if (path.startsWith('\\\\?\\') && path.includes('/')) return true
     let rest = path.slice(2)
     // Also with the dots and spaces after it that some layers of Windows drop. A share cannot be
     // left, so after \\server\share a ".." stays on that server.
@@ -71,5 +73,7 @@ export function isRemoteUncPath (path: string, localNames: readonly string[] = [
         rest = rest.slice(4)
     }
     const server = rest.split(/[\\/]/, 1)[0]
-    return !server || server === '.' || fileHostKind(server, localNames) === 'remote'
+    if (!server || server === '.' || fileHostKind(server, localNames) === 'remote') return true
+    // \\localhost\pipe\x is \\.\pipe\x: a program that listens, not a file.
+    return /^[\\/]+(pipe|mailslot)[. ]*([\\/]|$)/i.test(rest.slice(server.length))
 }

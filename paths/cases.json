@@ -498,5 +498,77 @@
     "uncPath": "..\\x.md",
     "localNames": [],
     "remote": false
+  },
+  {
+    "uncPath": "\\\\?\\UNC\\localhost/x.example.org\\share\\a.md",
+    "localNames": [
+      "NEXTGEN",
+      "nextgen.example.lan"
+    ],
+    "remote": true
+  },
+  {
+    "uncPath": "\\\\?\\C:/a.md",
+    "localNames": [
+      "NEXTGEN",
+      "nextgen.example.lan"
+    ],
+    "remote": true
+  },
+  {
+    "uncPath": "//?/C:/a.md",
+    "localNames": [
+      "NEXTGEN",
+      "nextgen.example.lan"
+    ],
+    "remote": false
+  },
+  {
+    "uncPath": "//?/UNC/localhost/c$/a.md",
+    "localNames": [
+      "NEXTGEN",
+      "nextgen.example.lan"
+    ],
+    "remote": false
+  },
+  {
+    "uncPath": "\\\\localhost\\pipe\\x",
+    "localNames": [
+      "NEXTGEN",
+      "nextgen.example.lan"
+    ],
+    "remote": true
+  },
+  {
+    "uncPath": "//NEXTGEN//PIPE. /x",
+    "localNames": [
+      "NEXTGEN",
+      "nextgen.example.lan"
+    ],
+    "remote": true
+  },
+  {
+    "uncPath": "\\\\?\\UNC\\localhost\\mailslot\\x",
+    "localNames": [
+      "NEXTGEN",
+      "nextgen.example.lan"
+    ],
+    "remote": true
+  },
+  {
+    "uncPath": "\\\\localhost\\pipes\\x.md",
+    "localNames": [
+      "NEXTGEN",
+      "nextgen.example.lan"
+    ],
+    "remote": false
+  },
+  {
+    "uncPath": "\\\\wsl.localhost\\Ubuntu\\pipe\\x",
+    "localNames": [
+      "NEXTGEN",
+      "nextgen.example.lan"
+    ],
+    "remote": false
   }
 ]
