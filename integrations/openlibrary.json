@@ -1,0 +1,71 @@
+{
+    "id": "openlibrary",
+    "name": "Open Library",
+    "version": 1,
+    "cacheSeconds": 86400,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://openlibrary\\.org/works/(?<work>OL\\d+W)",
+            "description": "Book links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://openlibrary\\.org/books/(?<edition>OL\\d+M)",
+            "description": "Links to one edition of a book"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "book",
+            "type": "http",
+            "method": "GET",
+            "when": "{{work}}",
+            "url": "https://openlibrary.org/works/{{work}}.json",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "book",
+            "type": "http",
+            "method": "GET",
+            "when": "{{edition}}",
+            "url": "https://openlibrary.org/books/{{edition}}.json",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "found",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "when": "{{work}}",
+            "url": "https://openlibrary.org/search.json?q=key:%2Fworks%2F{{work}}&fields=author_name,first_publish_year,edition_count,ratings_average,number_of_pages_median&limit=1",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "found",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "when": "{{edition}}",
+            "url": "https://openlibrary.org/search.json?q=edition_key:{{edition}}&fields=author_name,first_publish_year,edition_count,ratings_average,number_of_pages_median&limit=1",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "title", "label": "Title", "path": "book:/title", "kind": "title", "default": true },
+        { "key": "author", "label": "Author", "path": "found:/docs/0/author_name/0", "kind": "text", "default": true },
+        { "key": "year", "label": "First published", "path": "found:/docs/0/first_publish_year", "kind": "text", "default": true },
+        { "key": "published", "label": "This edition", "path": "book:/publish_date", "kind": "text", "default": true },
+        { "key": "publisher", "label": "Publisher", "path": "book:/publishers/0", "kind": "text", "default": true },
+        { "key": "pages", "label": "Pages", "path": "found:/docs/0/number_of_pages_median", "kind": "text", "default": true },
+        { "key": "rating", "label": "Rating out of 5", "path": "found:/docs/0/ratings_average", "kind": "text", "default": false },
+        { "key": "editions", "label": "Editions", "path": "found:/docs/0/edition_count", "kind": "text", "default": false },
+        { "key": "isbn", "label": "ISBN", "path": "book:/isbn_13/0", "kind": "text", "default": false }
+    ]
+}

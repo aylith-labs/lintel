@@ -1,0 +1,68 @@
+{
+    "id": "go",
+    "name": "Go packages",
+    "version": 1,
+    "cacheSeconds": 3600,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://pkg\\.go\\.dev/(?<module>[a-z0-9.-]+\\.[a-z]+/[A-Za-z0-9._~/-]+)@(?<version>v\\d+[A-Za-z0-9.+-]*)",
+            "description": "Links to one version of a module"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://pkg\\.go\\.dev/(?<module>(?:github\\.com|gitlab\\.com|codeberg\\.org)/[a-z0-9._-]+/[a-z0-9._-]+(?:/v\\d+)?)/?(?:[?#]|$)",
+            "description": "Module links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://pkg\\.go\\.dev/(?<module>golang\\.org/x/[a-z]+)(?:[/?#]|$)",
+            "description": "Links to the golang.org/x modules"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://pkg\\.go\\.dev/(?!(?:github\\.com|gitlab\\.com|codeberg\\.org|golang\\.org)/)(?<module>[a-z0-9-]+(?:\\.[a-z0-9-]+)+/[a-z0-9._/-]*[a-z0-9._-])/?(?:[?#]|$)",
+            "description": "Module links on other hosts"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "latest",
+            "type": "http",
+            "method": "GET",
+            "unless": "{{version}}",
+            "url": "https://proxy.golang.org/{{module}}/@latest",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "release",
+            "type": "http",
+            "method": "GET",
+            "unless": "{{version}}",
+            "url": "https://api.deps.dev/v3/systems/go/packages/{{module}}/versions/{{latest:/Version}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "release",
+            "type": "http",
+            "method": "GET",
+            "when": "{{version}}",
+            "url": "https://api.deps.dev/v3/systems/go/packages/{{module}}/versions/{{version}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "module", "label": "Module", "path": "release:/versionKey/name", "kind": "title", "default": true },
+        { "key": "version", "placement": "status", "label": "Version", "path": "release:/versionKey/version", "kind": "badge", "default": true },
+        { "key": "deprecated", "placement": "header", "label": "Deprecated", "path": "release:/deprecatedReason", "kind": "badge", "color": "#c0392b", "default": true },
+        { "key": "license", "label": "License", "path": "release:/licenses/0", "kind": "text", "default": true },
+        { "key": "published", "label": "Published", "path": "release:/publishedAt", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "advisory", "label": "Known vulnerability", "path": "release:/advisoryKeys/0/id", "kind": "text", "default": true },
+        { "key": "source", "label": "Source code", "path": "release:/links/0/url", "kind": "text", "default": false }
+    ]
+}

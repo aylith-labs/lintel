@@ -1,0 +1,60 @@
+{
+    "id": "archlinux",
+    "name": "Arch Linux",
+    "version": 1,
+    "cacheSeconds": 3600,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://(?:www\\.)?archlinux\\.org/packages/(?<repo>[a-z-]+)/(?<arch>[a-z0-9_]+)/(?<package>[a-z0-9@_+][a-z0-9@._+-]*)",
+            "description": "Package links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://aur\\.archlinux\\.org/packages/(?<aur>[a-z0-9@_+][a-z0-9@._+-]*)",
+            "description": "AUR package links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "package",
+            "type": "http",
+            "method": "GET",
+            "when": "{{package}}",
+            "url": "https://archlinux.org/packages/{{repo}}/{{arch}}/{{package}}/json/",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "aur",
+            "type": "http",
+            "method": "GET",
+            "when": "{{aur}}",
+            "url": "https://aur.archlinux.org/rpc/v5/info/{{aur}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "name", "label": "Name", "path": "package:/pkgname", "kind": "title", "default": true },
+        { "key": "aurName", "label": "Name", "path": "aur:/results/0/Name", "kind": "title", "default": true },
+        { "key": "version", "placement": "status", "label": "Version", "path": "package:/pkgver", "kind": "badge", "default": true },
+        { "key": "aurVersion", "placement": "status", "label": "Version", "path": "aur:/results/0/Version", "kind": "badge", "default": true },
+        { "key": "description", "label": "Description", "path": "package:/pkgdesc", "kind": "multiline", "default": true },
+        { "key": "aurDescription", "label": "Description", "path": "aur:/results/0/Description", "kind": "multiline", "default": true },
+        { "key": "repo", "label": "Repository", "path": "package:/repo", "kind": "text", "default": true },
+        { "key": "license", "label": "License", "path": "package:/licenses/0", "kind": "text", "default": true },
+        { "key": "aurLicense", "label": "License", "path": "aur:/results/0/License/0", "kind": "text", "default": true },
+        { "key": "updated", "label": "Updated", "path": "package:/last_update", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "aurUpdated", "label": "Updated", "path": "aur:/results/0/LastModified", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "flagged", "label": "Flagged out of date", "path": "package:/flag_date", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "aurFlagged", "label": "Flagged out of date", "path": "aur:/results/0/OutOfDate", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "votes", "label": "Votes", "path": "aur:/results/0/NumVotes", "kind": "text", "default": true },
+        { "key": "aurMaintainer", "label": "Maintainer", "path": "aur:/results/0/Maintainer", "kind": "text", "default": true },
+        { "key": "maintainer", "label": "Maintainer", "path": "package:/maintainers/0", "kind": "text", "default": false },
+        { "key": "homepage", "label": "Homepage", "path": "package:/url", "kind": "text", "default": false },
+        { "key": "aurHomepage", "label": "Homepage", "path": "aur:/results/0/URL", "kind": "text", "default": false }
+    ]
+}

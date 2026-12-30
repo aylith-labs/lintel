@@ -1,0 +1,41 @@
+{
+    "id": "hex",
+    "name": "Hex",
+    "version": 1,
+    "cacheSeconds": 3600,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://hex\\.pm/packages/(?<key>[a-z][a-z0-9_]*)",
+            "description": "Package links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://hexdocs\\.pm/(?<key>[a-z][a-z0-9_]*)",
+            "description": "Documentation links on HexDocs"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "package",
+            "type": "http",
+            "method": "GET",
+            "url": "https://hex.pm/api/packages/{{key}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "name", "label": "Name", "path": "package:/name", "kind": "title", "default": true },
+        { "key": "version", "placement": "status", "label": "Newest version", "path": "package:/latest_stable_version", "kind": "badge", "default": true },
+        { "key": "description", "label": "Description", "path": "package:/meta/description", "kind": "multiline", "default": true },
+        { "key": "week", "label": "Weekly downloads", "path": "package:/downloads/week", "kind": "text", "default": true },
+        { "key": "downloads", "label": "Downloads", "path": "package:/downloads/all", "kind": "text", "default": true },
+        { "key": "license", "label": "License", "path": "package:/meta/licenses/0", "kind": "text", "default": true },
+        { "key": "updated", "label": "Updated", "path": "package:/updated_at", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "owner", "label": "Owner", "path": "package:/owners/0/username", "kind": "text", "default": false },
+        { "key": "created", "label": "Created", "path": "package:/inserted_at", "kind": "text", "format": "relativeTime", "default": false }
+    ]
+}

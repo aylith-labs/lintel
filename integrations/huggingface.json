@@ -1,0 +1,68 @@
+{
+    "id": "huggingface",
+    "name": "Hugging Face",
+    "version": 1,
+    "cacheSeconds": 1800,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://huggingface\\.co/(?<isdataset>datasets)/(?<owner>[A-Za-z0-9][A-Za-z0-9._-]*)/(?<name>[A-Za-z0-9_][A-Za-z0-9._-]*)",
+            "description": "Dataset links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://huggingface\\.co/(?<isspace>spaces)/(?<owner>[A-Za-z0-9][A-Za-z0-9._-]*)/(?<name>[A-Za-z0-9_][A-Za-z0-9._-]*)",
+            "description": "Space links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://huggingface\\.co/(?!(?:api|blog|chat|collections|datasets|docs|enterprise|join|learn|login|models|new|organizations|papers|posts|pricing|search|settings|spaces|tasks)/)(?<owner>[A-Za-z0-9][A-Za-z0-9._-]*)/(?<name>[A-Za-z0-9_][A-Za-z0-9._-]*)",
+            "description": "Model links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "repo",
+            "type": "http",
+            "method": "GET",
+            "when": "{{isdataset}}",
+            "url": "https://huggingface.co/api/datasets/{{owner}}/{{name}}?expand[]=author&expand[]=downloads&expand[]=likes&expand[]=lastModified&expand[]=createdAt&expand[]=gated&expand[]=cardData&expand[]=description",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "repo",
+            "type": "http",
+            "method": "GET",
+            "when": "{{isspace}}",
+            "url": "https://huggingface.co/api/spaces/{{owner}}/{{name}}?expand[]=author&expand[]=likes&expand[]=lastModified&expand[]=createdAt&expand[]=sdk&expand[]=runtime&expand[]=cardData",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "repo",
+            "type": "http",
+            "method": "GET",
+            "unless": "{{isdataset}}{{isspace}}",
+            "url": "https://huggingface.co/api/models/{{owner}}/{{name}}?expand[]=author&expand[]=downloads&expand[]=likes&expand[]=lastModified&expand[]=createdAt&expand[]=gated&expand[]=cardData&expand[]=pipeline_tag&expand[]=library_name",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "name", "label": "Name", "path": "repo:/id", "kind": "title", "default": true },
+        { "key": "stage", "placement": "status", "label": "Status", "path": "repo:/runtime/stage", "kind": "badge", "default": true },
+        { "key": "task", "placement": "header", "label": "Task", "path": "repo:/pipeline_tag", "kind": "badge", "default": true },
+        { "key": "description", "label": "Description", "path": "repo:/description", "kind": "multiline", "default": true },
+        { "key": "downloads", "label": "Downloads last month", "path": "repo:/downloads", "kind": "text", "default": true },
+        { "key": "likes", "label": "Likes", "path": "repo:/likes", "kind": "text", "default": true },
+        { "key": "license", "label": "License", "path": "repo:/cardData/license", "kind": "text", "default": true },
+        { "key": "library", "label": "Library", "path": "repo:/library_name", "kind": "text", "default": true },
+        { "key": "sdk", "label": "Built with", "path": "repo:/sdk", "kind": "text", "default": true },
+        { "key": "updated", "label": "Updated", "path": "repo:/lastModified", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "created", "label": "Created", "path": "repo:/createdAt", "kind": "text", "format": "relativeTime", "default": false },
+        { "key": "gated", "label": "Needs approval", "path": "repo:/gated", "kind": "text", "default": false }
+    ]
+}

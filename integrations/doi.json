@@ -1,0 +1,58 @@
+{
+    "id": "doi",
+    "name": "DOI",
+    "version": 1,
+    "cacheSeconds": 86400,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https?://(?:dx\\.)?doi\\.org/(?<key>10\\.\\d{4,9}/[A-Za-z0-9._;()/:+-]*[A-Za-z0-9])",
+            "description": "DOI links"
+        },
+        {
+            "kind": "text",
+            "pattern": "\\b(?<key>10\\.\\d{4,9}/[A-Za-z0-9._;()/:+-]*[A-Za-z0-9])(?![A-Za-z0-9])",
+            "link": "https://doi.org/{{key}}",
+            "suggested": true,
+            "description": "DOIs in output, like 10.1000/182"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "work",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "url": "https://api.crossref.org/works/{{key}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "record",
+            "type": "http",
+            "method": "GET",
+            "unless": "{{work:/message/DOI}}",
+            "url": "https://api.datacite.org/dois/{{key}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "title", "label": "Title", "path": "work:/message/title/0", "kind": "title", "default": true },
+        { "key": "recordTitle", "label": "Title", "path": "record:/data/attributes/titles/0/title", "kind": "title", "default": true },
+        { "key": "type", "placement": "header", "label": "Type", "path": "work:/message/type", "kind": "badge", "default": true },
+        { "key": "recordType", "placement": "header", "label": "Type", "path": "record:/data/attributes/types/resourceTypeGeneral", "kind": "badge", "default": true },
+        { "key": "author", "label": "First author", "path": "work:/message/author/0/family", "kind": "text", "default": true },
+        { "key": "recordAuthor", "label": "First author", "path": "record:/data/attributes/creators/0/name", "kind": "text", "default": true },
+        { "key": "journal", "label": "Published in", "path": "work:/message/container-title/0", "kind": "text", "default": true },
+        { "key": "publisher", "label": "Publisher", "path": "work:/message/publisher", "kind": "text", "default": true },
+        { "key": "recordPublisher", "label": "Publisher", "path": "record:/data/attributes/publisher", "kind": "text", "default": true },
+        { "key": "year", "label": "Year", "path": "work:/message/issued/date-parts/0/0", "kind": "text", "default": true },
+        { "key": "recordYear", "label": "Year", "path": "record:/data/attributes/publicationYear", "kind": "text", "default": true },
+        { "key": "citations", "label": "Cited by", "path": "work:/message/is-referenced-by-count", "kind": "text", "default": true },
+        { "key": "volume", "label": "Volume", "path": "work:/message/volume", "kind": "text", "default": false },
+        { "key": "pages", "label": "Pages", "path": "work:/message/page", "kind": "text", "default": false }
+    ]
+}

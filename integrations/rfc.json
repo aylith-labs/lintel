@@ -1,0 +1,54 @@
+{
+    "id": "rfc",
+    "name": "RFC Editor",
+    "version": 1,
+    "cacheSeconds": 86400,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https?://(?:www\\.)?rfc-editor\\.org/(?:rfc|info)/rfc0{0,3}(?<number>[1-9]\\d{0,4})",
+            "description": "RFC links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://datatracker\\.ietf\\.org/doc/(?:html/)?rfc0{0,3}(?<number>[1-9]\\d{0,4})",
+            "description": "RFC links on the IETF Datatracker"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https?://tools\\.ietf\\.org/(?:html|rfc)/rfc0{0,3}(?<number>[1-9]\\d{0,4})",
+            "description": "Older RFC links"
+        },
+        {
+            "kind": "text",
+            "pattern": "\\b(?:RFC|rfc)[ -]?0{0,3}(?<number>[1-9]\\d{0,4})\\b",
+            "link": "https://www.rfc-editor.org/rfc/rfc{{number}}",
+            "suggested": true,
+            "description": "RFC numbers in output, like RFC 9110"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "rfc",
+            "type": "http",
+            "method": "GET",
+            "url": "https://www.rfc-editor.org/rfc/rfc{{number}}.json",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "title", "label": "Title", "path": "rfc:/title", "kind": "title", "default": true },
+        { "key": "status", "placement": "status", "label": "Status", "path": "rfc:/status", "kind": "badge", "default": true },
+        { "key": "replacedBy", "label": "Replaced by", "path": "rfc:/obsoleted_by/0", "kind": "text", "default": true },
+        { "key": "published", "label": "Published", "path": "rfc:/pub_date", "kind": "text", "default": true },
+        { "key": "author", "label": "First author", "path": "rfc:/authors/0", "kind": "text", "default": true },
+        { "key": "abstract", "label": "Abstract", "path": "rfc:/abstract", "kind": "multiline", "default": true },
+        { "key": "pages", "label": "Pages", "path": "rfc:/page_count", "kind": "text", "default": false },
+        { "key": "replaces", "label": "Replaces", "path": "rfc:/obsoletes/0", "kind": "text", "default": false },
+        { "key": "updatedBy", "label": "Updated by", "path": "rfc:/updated_by/0", "kind": "text", "default": false },
+        { "key": "group", "label": "Working group", "path": "rfc:/source", "kind": "text", "default": false }
+    ]
+}

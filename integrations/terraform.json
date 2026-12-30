@@ -1,0 +1,50 @@
+{
+    "id": "terraform",
+    "name": "Terraform Registry",
+    "version": 1,
+    "cacheSeconds": 3600,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://registry\\.terraform\\.io/providers/(?<owner>[A-Za-z0-9_-]+)/(?<provider>[A-Za-z0-9_-]+)",
+            "description": "Provider links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://registry\\.terraform\\.io/modules/(?<owner>[A-Za-z0-9_-]+)/(?<module>[A-Za-z0-9_-]+)/(?<system>[a-z0-9-]+)",
+            "description": "Module links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "entry",
+            "type": "http",
+            "method": "GET",
+            "when": "{{provider}}",
+            "url": "https://registry.terraform.io/v2/providers/{{owner}}/{{provider}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "entry",
+            "type": "http",
+            "method": "GET",
+            "when": "{{module}}",
+            "url": "https://registry.terraform.io/v2/modules/{{owner}}/{{module}}/{{system}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "name", "label": "Name", "path": "entry:/data/attributes/full-name", "kind": "title", "default": true },
+        { "key": "tier", "placement": "status", "label": "Tier", "path": "entry:/data/attributes/tier", "kind": "badge", "default": true },
+        { "key": "type", "placement": "header", "label": "Type", "path": "entry:/data/type", "kind": "badge", "default": false },
+        { "key": "description", "label": "Description", "path": "entry:/data/attributes/description", "kind": "multiline", "default": true },
+        { "key": "downloads", "label": "Downloads", "path": "entry:/data/attributes/downloads", "kind": "text", "default": true },
+        { "key": "owner", "label": "Published by", "path": "entry:/data/attributes/owner-name", "kind": "text", "default": true },
+        { "key": "source", "label": "Source code", "path": "entry:/data/attributes/source", "kind": "text", "default": true },
+        { "key": "verified", "label": "Verified", "path": "entry:/data/attributes/verified", "kind": "text", "default": false }
+    ]
+}

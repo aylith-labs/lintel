@@ -1,0 +1,52 @@
+{
+    "id": "stackoverflow",
+    "name": "Stack Overflow",
+    "version": 1,
+    "cacheSeconds": 1800,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://(?:(?<site>stackoverflow|superuser|serverfault|askubuntu)\\.com|(?<network>[a-z0-9-]+)\\.stackexchange\\.com)/(?:questions|q)/(?<question>\\d+)",
+            "description": "Question links, on every Stack Exchange site"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://(?:(?<site>stackoverflow|superuser|serverfault|askubuntu)\\.com|(?<network>[a-z0-9-]+)\\.stackexchange\\.com)/a/(?<answer>\\d+)",
+            "description": "Answer links, which show the question"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "post",
+            "type": "http",
+            "method": "GET",
+            "when": "{{question}}",
+            "url": "https://api.stackexchange.com/2.3/questions/{{question}}?site={{site}}{{network}}&filter=%29GoSPge5Pi-NGAn",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "post",
+            "type": "http",
+            "method": "GET",
+            "when": "{{answer}}",
+            "url": "https://api.stackexchange.com/2.3/answers/{{answer}}/questions?site={{site}}{{network}}&filter=%29GoSPge5Pi-NGAn",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "title", "label": "Title", "path": "post:/items/0/title", "kind": "title", "default": true },
+        { "key": "closed", "placement": "header", "label": "Closed", "path": "post:/items/0/closed_reason", "kind": "badge", "color": "#c0392b", "default": true },
+        { "key": "score", "label": "Score", "path": "post:/items/0/score", "kind": "text", "default": true },
+        { "key": "answers", "label": "Answers", "path": "post:/items/0/answer_count", "kind": "text", "default": true },
+        { "key": "answered", "label": "Answered", "path": "post:/items/0/is_answered", "kind": "text", "default": true },
+        { "key": "author", "label": "Asked by", "path": "post:/items/0/owner/display_name", "kind": "text", "default": true },
+        { "key": "asked", "label": "Asked", "path": "post:/items/0/creation_date", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "tag", "label": "First tag", "path": "post:/items/0/tags/0", "kind": "text", "default": true },
+        { "key": "views", "label": "Views", "path": "post:/items/0/view_count", "kind": "text", "default": false },
+        { "key": "active", "label": "Last activity", "path": "post:/items/0/last_activity_date", "kind": "text", "format": "relativeTime", "default": false }
+    ]
+}

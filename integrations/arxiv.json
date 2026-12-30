@@ -1,0 +1,42 @@
+{
+    "id": "arxiv",
+    "name": "arXiv",
+    "version": 1,
+    "cacheSeconds": 86400,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https?://(?:www\\.)?arxiv\\.org/(?:abs|pdf|html)/(?<key>(?:\\d{4}\\.\\d{4,5}|[a-z-]+(?:\\.[A-Z]{2})?/\\d{7}))",
+            "description": "Paper links"
+        },
+        {
+            "kind": "text",
+            "pattern": "\\barXiv:(?<key>(?:\\d{4}\\.\\d{4,5}|[a-z-]+(?:\\.[A-Z]{2})?/\\d{7}))(?:v\\d+)?\\b",
+            "link": "https://arxiv.org/abs/{{key}}",
+            "suggested": true,
+            "description": "Paper IDs in output, like arXiv:1706.03762"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "paper",
+            "type": "http",
+            "method": "GET",
+            "url": "https://api.datacite.org/dois/10.48550%2FarXiv.{{key}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "title", "label": "Title", "path": "paper:/data/attributes/titles/0/title", "kind": "title", "default": true },
+        { "key": "author", "label": "First author", "path": "paper:/data/attributes/creators/0/name", "kind": "text", "default": true },
+        { "key": "secondAuthor", "label": "Second author", "path": "paper:/data/attributes/creators/1/name", "kind": "text", "default": true },
+        { "key": "year", "label": "Year", "path": "paper:/data/attributes/publicationYear", "kind": "text", "default": true },
+        { "key": "subject", "label": "Subject", "path": "paper:/data/attributes/subjects/0/subject", "kind": "text", "default": true },
+        { "key": "abstract", "label": "Abstract", "path": "paper:/data/attributes/descriptions/0/description", "kind": "multiline", "default": true },
+        { "key": "doi", "label": "DOI", "path": "paper:/data/attributes/doi", "kind": "text", "default": false },
+        { "key": "license", "label": "License", "path": "paper:/data/attributes/rightsList/0/rights", "kind": "text", "default": false }
+    ]
+}

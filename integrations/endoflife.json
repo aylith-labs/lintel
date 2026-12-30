@@ -1,0 +1,35 @@
+{
+    "id": "endoflife",
+    "name": "endoflife.date",
+    "version": 1,
+    "cacheSeconds": 86400,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://endoflife\\.date/(?!(?:contribute|docs|recommendations|release-policy|tags)(?:[/?#]|$))(?<product>[a-z0-9][a-z0-9-]*)/?(?:[?#]|$)",
+            "description": "Product links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "product",
+            "type": "http",
+            "method": "GET",
+            "url": "https://endoflife.date/api/v1/products/{{product}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "product", "label": "Product", "path": "product:/result/label", "kind": "title", "default": true },
+        { "key": "release", "placement": "status", "label": "Newest release", "path": "product:/result/releases/0/label", "kind": "badge", "default": true },
+        { "key": "version", "label": "Newest version", "path": "product:/result/releases/0/latest/name", "kind": "text", "default": true },
+        { "key": "released", "label": "Released", "path": "product:/result/releases/0/releaseDate", "kind": "text", "default": true },
+        { "key": "supportEnds", "label": "Support ends", "path": "product:/result/releases/0/eolFrom", "kind": "text", "default": true },
+        { "key": "previous", "label": "Previous release", "path": "product:/result/releases/1/label", "kind": "text", "default": true },
+        { "key": "previousEnds", "label": "Previous release ends", "path": "product:/result/releases/1/eolFrom", "kind": "text", "default": true },
+        { "key": "category", "label": "Category", "path": "product:/result/category", "kind": "text", "default": false }
+    ]
+}

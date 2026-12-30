@@ -1,0 +1,46 @@
+{
+    "id": "pub",
+    "name": "pub.dev",
+    "version": 1,
+    "cacheSeconds": 3600,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://pub\\.dev/packages/(?<key>[a-z_][a-z0-9_]*)",
+            "description": "Package links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "package",
+            "type": "http",
+            "method": "GET",
+            "url": "https://pub.dev/api/packages/{{key}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "score",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "url": "https://pub.dev/api/packages/{{key}}/score",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "name", "label": "Name", "path": "package:/name", "kind": "title", "default": true },
+        { "key": "version", "placement": "status", "label": "Newest version", "path": "package:/latest/version", "kind": "badge", "default": true },
+        { "key": "description", "label": "Description", "path": "package:/latest/pubspec/description", "kind": "multiline", "default": true },
+        { "key": "downloads", "label": "Downloads last month", "path": "score:/downloadCount30Days", "kind": "text", "default": true },
+        { "key": "likes", "label": "Likes", "path": "score:/likeCount", "kind": "text", "default": true },
+        { "key": "points", "label": "Pub points", "path": "score:/grantedPoints", "kind": "text", "default": true },
+        { "key": "published", "label": "Published", "path": "package:/latest/published", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "sdk", "label": "Dart SDK", "path": "package:/latest/pubspec/environment/sdk", "kind": "text", "default": false },
+        { "key": "repository", "label": "Repository", "path": "package:/latest/pubspec/repository", "kind": "text", "default": false },
+        { "key": "replacedBy", "label": "Replaced by", "path": "package:/replacedBy", "kind": "text", "default": false }
+    ]
+}

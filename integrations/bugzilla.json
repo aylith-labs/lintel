@@ -1,0 +1,41 @@
+{
+    "id": "bugzilla",
+    "name": "Mozilla Bugzilla",
+    "version": 1,
+    "cacheSeconds": 600,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://bugzilla\\.mozilla\\.org/show_bug\\.cgi\\?(?:[^#]*&)?id=(?<bug>\\d+)",
+            "description": "Bug links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://bugzil\\.la/(?<bug>\\d+)",
+            "description": "Short bug links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "found",
+            "type": "http",
+            "method": "GET",
+            "url": "https://bugzilla.mozilla.org/rest/bug/{{bug}}?include_fields=id,summary,status,resolution,product,component,assigned_to,creation_time,last_change_time,severity,priority,type,target_milestone",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "summary", "label": "Summary", "path": "found:/bugs/0/summary", "kind": "title", "default": true },
+        { "key": "status", "placement": "status", "label": "Status", "path": "found:/bugs/0/status", "kind": "badge", "default": true },
+        { "key": "resolution", "placement": "status", "label": "Resolution", "path": "found:/bugs/0/resolution", "kind": "badge", "default": true },
+        { "key": "product", "label": "Product", "path": "found:/bugs/0/product", "kind": "text", "default": true },
+        { "key": "component", "label": "Component", "path": "found:/bugs/0/component", "kind": "text", "default": true },
+        { "key": "assignee", "label": "Assignee", "path": "found:/bugs/0/assigned_to_detail/nick", "kind": "text", "default": true },
+        { "key": "severity", "label": "Severity", "path": "found:/bugs/0/severity", "kind": "text", "default": true },
+        { "key": "updated", "label": "Updated", "path": "found:/bugs/0/last_change_time", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "opened", "label": "Opened", "path": "found:/bugs/0/creation_time", "kind": "text", "format": "relativeTime", "default": false }
+    ]
+}

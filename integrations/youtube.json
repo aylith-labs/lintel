@@ -1,0 +1,50 @@
+{
+    "id": "youtube",
+    "name": "YouTube",
+    "version": 1,
+    "cacheSeconds": 86400,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://(?:(?:www|m|music)\\.)?youtube\\.com/(?:watch\\?(?:[^#]*&)?v=|shorts/|live/)(?<video>[A-Za-z0-9_-]{11})",
+            "description": "Video links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://youtu\\.be/(?<video>[A-Za-z0-9_-]{11})",
+            "description": "Short video links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://(?:(?:www|m|music)\\.)?youtube\\.com/playlist\\?(?:[^#]*&)?list=(?<playlist>[A-Za-z0-9_-]+)",
+            "description": "Playlist links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "video",
+            "type": "http",
+            "method": "GET",
+            "when": "{{video}}",
+            "url": "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D{{video}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "video",
+            "type": "http",
+            "method": "GET",
+            "when": "{{playlist}}",
+            "url": "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fplaylist%3Flist%3D{{playlist}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "title", "label": "Title", "path": "video:/title", "kind": "title", "default": true },
+        { "key": "channel", "label": "Channel", "path": "video:/author_name", "kind": "text", "default": true },
+        { "key": "thumbnail", "label": "Thumbnail", "path": "video:/thumbnail_url", "kind": "image", "default": false }
+    ]
+}

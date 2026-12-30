@@ -1,0 +1,34 @@
+{
+    "id": "hackernews",
+    "name": "Hacker News",
+    "version": 1,
+    "cacheSeconds": 600,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://news\\.ycombinator\\.com/item\\?id=(?<item>\\d+)",
+            "description": "Story and comment links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "item",
+            "type": "http",
+            "method": "GET",
+            "url": "https://hacker-news.firebaseio.com/v0/item/{{item}}.json",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "title", "label": "Title", "path": "item:/title", "kind": "title", "default": true },
+        { "key": "type", "placement": "header", "label": "Type", "path": "item:/type", "kind": "badge", "default": true },
+        { "key": "points", "label": "Points", "path": "item:/score", "kind": "text", "default": true },
+        { "key": "comments", "label": "Comments", "path": "item:/descendants", "kind": "text", "default": true },
+        { "key": "author", "label": "Posted by", "path": "item:/by", "kind": "text", "default": true },
+        { "key": "posted", "label": "Posted", "path": "item:/time", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "site", "label": "Leads to", "path": "item:/url", "kind": "text", "default": true }
+    ]
+}

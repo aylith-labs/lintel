@@ -1,0 +1,36 @@
+{
+    "id": "devto",
+    "name": "DEV",
+    "version": 1,
+    "cacheSeconds": 3600,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://dev\\.to/(?<author>[a-z0-9_]+)/(?<slug>[a-z0-9_-]+-[a-z0-9]+)",
+            "description": "Post links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "post",
+            "type": "http",
+            "method": "GET",
+            "url": "https://dev.to/api/articles/{{author}}/{{slug}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "title", "label": "Title", "path": "post:/title", "kind": "title", "default": true },
+        { "key": "description", "label": "Description", "path": "post:/description", "kind": "multiline", "default": true },
+        { "key": "author", "label": "By", "path": "post:/user/name", "kind": "text", "default": true },
+        { "key": "reactions", "label": "Reactions", "path": "post:/public_reactions_count", "kind": "text", "default": true },
+        { "key": "comments", "label": "Comments", "path": "post:/comments_count", "kind": "text", "default": true },
+        { "key": "minutes", "label": "Minutes to read", "path": "post:/reading_time_minutes", "kind": "text", "default": true },
+        { "key": "published", "label": "Published", "path": "post:/published_at", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "tags", "label": "Tags", "path": "post:/tag_list", "kind": "text", "default": true },
+        { "key": "edited", "label": "Edited", "path": "post:/edited_at", "kind": "text", "format": "relativeTime", "default": false }
+    ]
+}

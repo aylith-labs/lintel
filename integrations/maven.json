@@ -1,0 +1,44 @@
+{
+    "id": "maven",
+    "name": "Maven Central",
+    "version": 1,
+    "cacheSeconds": 3600,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://central\\.sonatype\\.com/artifact/(?<group>[A-Za-z0-9_.-]+)/(?<artifact>[A-Za-z0-9_.-]+)/(?<version>\\d[A-Za-z0-9_.+-]*|[a-z]+\\d[A-Za-z0-9_.+-]*)",
+            "description": "Links to one version of an artifact"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://search\\.maven\\.org/artifact/(?<group>[A-Za-z0-9_.-]+)/(?<artifact>[A-Za-z0-9_.-]+)/(?<version>\\d[A-Za-z0-9_.+-]*|[a-z]+\\d[A-Za-z0-9_.+-]*)",
+            "description": "Older links to one version of an artifact"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://mvnrepository\\.com/artifact/(?<group>[A-Za-z0-9_.-]+)/(?<artifact>[A-Za-z0-9_.-]+)/(?<version>\\d[A-Za-z0-9_.+-]*|[a-z]+\\d[A-Za-z0-9_.+-]*)",
+            "description": "Links on MVN Repository"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "release",
+            "type": "http",
+            "method": "GET",
+            "url": "https://api.deps.dev/v3/systems/maven/packages/{{group}}%3A{{artifact}}/versions/{{version}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "name", "label": "Name", "path": "release:/versionKey/name", "kind": "title", "default": true },
+        { "key": "version", "placement": "status", "label": "Version", "path": "release:/versionKey/version", "kind": "badge", "default": true },
+        { "key": "license", "label": "License", "path": "release:/licenses/0", "kind": "text", "default": true },
+        { "key": "published", "label": "Published", "path": "release:/publishedAt", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "advisory", "label": "Known vulnerability", "path": "release:/advisoryKeys/0/id", "kind": "text", "default": true },
+        { "key": "newest", "label": "Is the newest version", "path": "release:/isDefault", "kind": "text", "default": false },
+        { "key": "source", "label": "Source code", "path": "release:/links/0/url", "kind": "text", "default": false }
+    ]
+}

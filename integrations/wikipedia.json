@@ -1,0 +1,33 @@
+{
+    "id": "wikipedia",
+    "name": "Wikipedia",
+    "version": 1,
+    "cacheSeconds": 86400,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://(?<language>[a-z][a-z-]*)\\.(?:m\\.)?wikipedia\\.org/wiki/(?![A-Z][a-z_]+(?:_talk)?:[^_])(?<page>[^?#%]+)(?:[?#]|$)",
+            "description": "Article links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "page",
+            "type": "http",
+            "method": "GET",
+            "url": "https://{{language}}.wikipedia.org/api/rest_v1/page/summary/{{page}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "title", "label": "Title", "path": "page:/title", "kind": "title", "default": true },
+        { "key": "about", "label": "About", "path": "page:/description", "kind": "text", "default": true },
+        { "key": "summary", "label": "Summary", "path": "page:/extract", "kind": "multiline", "default": true },
+        { "key": "edited", "label": "Last edited", "path": "page:/timestamp", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "language", "label": "Language", "path": "page:/lang", "kind": "text", "default": false },
+        { "key": "wikidata", "label": "Wikidata item", "path": "page:/wikibase_item", "kind": "text", "default": false }
+    ]
+}

@@ -1,0 +1,37 @@
+{
+    "id": "openvsx",
+    "name": "Open VSX",
+    "version": 1,
+    "cacheSeconds": 3600,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://open-vsx\\.org/extension/(?<publisher>[A-Za-z0-9_-]+)/(?<name>[A-Za-z0-9_-]+)",
+            "description": "Extension links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "extension",
+            "type": "http",
+            "method": "GET",
+            "url": "https://open-vsx.org/api/{{publisher}}/{{name}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "name", "label": "Name", "path": "extension:/displayName", "kind": "title", "default": true },
+        { "key": "version", "placement": "status", "label": "Newest version", "path": "extension:/version", "kind": "badge", "default": true },
+        { "key": "description", "label": "Description", "path": "extension:/description", "kind": "multiline", "default": true },
+        { "key": "publisher", "label": "Publisher", "path": "extension:/namespace", "kind": "text", "default": true },
+        { "key": "downloads", "label": "Downloads", "path": "extension:/downloadCount", "kind": "text", "default": true },
+        { "key": "rating", "label": "Rating out of 5", "path": "extension:/averageRating", "kind": "text", "default": true },
+        { "key": "license", "label": "License", "path": "extension:/license", "kind": "text", "default": true },
+        { "key": "updated", "label": "Updated", "path": "extension:/timestamp", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "verified", "label": "Verified publisher", "path": "extension:/verified", "kind": "text", "default": false },
+        { "key": "repository", "label": "Repository", "path": "extension:/repository", "kind": "text", "default": false }
+    ]
+}

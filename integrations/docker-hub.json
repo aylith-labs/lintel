@@ -1,0 +1,60 @@
+{
+    "id": "docker-hub",
+    "name": "Docker Hub",
+    "version": 1,
+    "cacheSeconds": 3600,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://hub\\.docker\\.com/r/(?<owner>[a-z0-9_-]+)/(?<name>[a-z0-9][a-z0-9._-]*)",
+            "description": "Image links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://hub\\.docker\\.com/_/(?<official>[a-z0-9][a-z0-9._-]*)",
+            "description": "Official image links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "image",
+            "type": "http",
+            "method": "GET",
+            "when": "{{owner}}",
+            "url": "https://hub.docker.com/v2/repositories/{{owner}}/{{name}}/",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "image",
+            "type": "http",
+            "method": "GET",
+            "when": "{{official}}",
+            "url": "https://hub.docker.com/v2/repositories/library/{{official}}/",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "name", "label": "Name", "path": "image:/name", "kind": "title", "default": true },
+        { "key": "status", "placement": "status", "label": "Status", "path": "image:/status_description", "kind": "badge", "default": true },
+        { "key": "description", "label": "Description", "path": "image:/description", "kind": "multiline", "default": true },
+        { "key": "publisher", "label": "Published by", "path": "image:/namespace", "kind": "text", "default": true },
+        { "key": "pulls", "label": "Pulls", "path": "image:/pull_count", "kind": "text", "default": true },
+        { "key": "stars", "label": "Stars", "path": "image:/star_count", "kind": "text", "default": true },
+        { "key": "updated", "label": "Updated", "path": "image:/last_updated", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "created", "label": "Created", "path": "image:/date_registered", "kind": "text", "format": "relativeTime", "default": false }
+    ],
+    "tabs": [
+        {
+            "key": "overview",
+            "label": "Overview",
+            "kind": "body",
+            "path": "image:/full_description",
+            "format": "markdown",
+            "default": true
+        }
+    ]
+}

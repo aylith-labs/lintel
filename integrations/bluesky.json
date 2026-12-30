@@ -1,0 +1,35 @@
+{
+    "id": "bluesky",
+    "name": "Bluesky",
+    "version": 1,
+    "cacheSeconds": 600,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://bsky\\.app/profile/(?<author>[A-Za-z0-9.:-]+)/post/(?<post>[a-z0-9]+)",
+            "description": "Post links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "found",
+            "type": "http",
+            "method": "GET",
+            "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?depth=0&parentHeight=0&uri=at%3A%2F%2F{{author}}%2Fapp.bsky.feed.post%2F{{post}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "author", "label": "By", "path": "found:/thread/post/author/displayName", "kind": "title", "default": true },
+        { "key": "text", "label": "Post", "path": "found:/thread/post/record/text", "kind": "multiline", "default": true },
+        { "key": "handle", "label": "Handle", "path": "found:/thread/post/author/handle", "kind": "text", "default": true },
+        { "key": "likes", "label": "Likes", "path": "found:/thread/post/likeCount", "kind": "text", "default": true },
+        { "key": "reposts", "label": "Reposts", "path": "found:/thread/post/repostCount", "kind": "text", "default": true },
+        { "key": "replies", "label": "Replies", "path": "found:/thread/post/replyCount", "kind": "text", "default": true },
+        { "key": "posted", "label": "Posted", "path": "found:/thread/post/record/createdAt", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "quotes", "label": "Quotes", "path": "found:/thread/post/quoteCount", "kind": "text", "default": false }
+    ]
+}

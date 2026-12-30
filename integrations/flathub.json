@@ -1,0 +1,46 @@
+{
+    "id": "flathub",
+    "name": "Flathub",
+    "version": 1,
+    "cacheSeconds": 3600,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://flathub\\.org/(?:[a-z]{2}(?:[-_][A-Za-z]+)?/)?apps/(?:details/)?(?<app>[A-Za-z][A-Za-z0-9_-]*(?:\\.[A-Za-z0-9_-]+){2,})",
+            "description": "App links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "app",
+            "type": "http",
+            "method": "GET",
+            "url": "https://flathub.org/api/v2/appstream/{{app}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        },
+        {
+            "id": "installs",
+            "type": "http",
+            "method": "GET",
+            "optional": true,
+            "url": "https://flathub.org/api/v2/stats/{{app}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "name", "label": "Name", "path": "app:/name", "kind": "title", "default": true },
+        { "key": "version", "placement": "status", "label": "Newest version", "path": "app:/releases/0/version", "kind": "badge", "default": true },
+        { "key": "summary", "label": "Summary", "path": "app:/summary", "kind": "multiline", "default": true },
+        { "key": "developer", "label": "Developer", "path": "app:/developer_name", "kind": "text", "default": true },
+        { "key": "license", "label": "License", "path": "app:/project_license", "kind": "text", "default": true },
+        { "key": "installs", "label": "Installs", "path": "installs:/installs_total", "kind": "text", "default": true },
+        { "key": "released", "label": "Released", "path": "app:/releases/0/timestamp", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "monthly", "label": "Installs last month", "path": "installs:/installs_last_month", "kind": "text", "default": false },
+        { "key": "id", "label": "App ID", "path": "app:/id", "kind": "text", "default": false },
+        { "key": "homepage", "label": "Homepage", "path": "app:/urls/homepage", "kind": "text", "default": false }
+    ]
+}

@@ -1,0 +1,29 @@
+{
+    "id": "spotify",
+    "name": "Spotify",
+    "version": 1,
+    "cacheSeconds": 86400,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://open\\.spotify\\.com/(?:intl-[a-z-]+/)?(?<kind>track|album|playlist|artist|show|episode)/(?<item>[A-Za-z0-9]{22})",
+            "description": "Track, album, playlist, artist and podcast links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "item",
+            "type": "http",
+            "method": "GET",
+            "url": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2F{{kind}}%2F{{item}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "name", "label": "Name", "path": "item:/title", "kind": "title", "default": true },
+        { "key": "thumbnail", "label": "Cover", "path": "item:/thumbnail_url", "kind": "image", "default": false }
+    ]
+}

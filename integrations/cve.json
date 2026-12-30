@@ -1,0 +1,58 @@
+{
+    "id": "cve",
+    "name": "CVE",
+    "version": 1,
+    "cacheSeconds": 3600,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://(?:www\\.)?cve\\.org/CVERecord\\?id=(?<key>CVE-\\d{4}-\\d{4,19})",
+            "description": "CVE record links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://nvd\\.nist\\.gov/vuln/detail/(?<key>CVE-\\d{4}-\\d{4,19})",
+            "description": "Links to the National Vulnerability Database"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://cve\\.mitre\\.org/cgi-bin/cvename\\.cgi\\?name=(?<key>CVE-\\d{4}-\\d{4,19})",
+            "description": "Older CVE links"
+        },
+        {
+            "kind": "text",
+            "pattern": "\\b(?<key>CVE-\\d{4}-\\d{4,19})\\b",
+            "link": "https://www.cve.org/CVERecord?id={{key}}",
+            "suggested": true,
+            "description": "CVE IDs in output, like CVE-2021-44228"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "record",
+            "type": "http",
+            "method": "GET",
+            "url": "https://cveawg.mitre.org/api/cve/{{key}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "title", "label": "Title", "path": "record:/containers/cna/title", "kind": "title", "default": true },
+        { "key": "severity", "placement": "status", "label": "Severity", "path": "record:/containers/cna/metrics/0/cvssV3_1/baseSeverity", "kind": "badge", "default": true },
+        { "key": "severity4", "placement": "status", "label": "Severity", "path": "record:/containers/cna/metrics/0/cvssV4_0/baseSeverity", "kind": "badge", "default": true },
+        { "key": "state", "placement": "header", "label": "State", "path": "record:/cveMetadata/state", "kind": "badge", "default": true },
+        { "key": "description", "label": "Description", "path": "record:/containers/cna/descriptions/0/value", "kind": "multiline", "default": true },
+        { "key": "vendor", "label": "Vendor", "path": "record:/containers/cna/affected/0/vendor", "kind": "text", "default": true },
+        { "key": "product", "label": "Product", "path": "record:/containers/cna/affected/0/product", "kind": "text", "default": true },
+        { "key": "package", "label": "Package", "path": "record:/containers/cna/affected/0/packageName", "kind": "text", "default": true },
+        { "key": "score", "label": "Score out of 10", "path": "record:/containers/cna/metrics/0/cvssV3_1/baseScore", "kind": "text", "default": true },
+        { "key": "score4", "label": "Score out of 10", "path": "record:/containers/cna/metrics/0/cvssV4_0/baseScore", "kind": "text", "default": true },
+        { "key": "published", "label": "Published", "path": "record:/cveMetadata/datePublished", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "updated", "label": "Updated", "path": "record:/cveMetadata/dateUpdated", "kind": "text", "format": "relativeTime", "default": false },
+        { "key": "assigner", "label": "Assigned by", "path": "record:/cveMetadata/assignerShortName", "kind": "text", "default": false },
+        { "key": "weakness", "label": "Weakness", "path": "record:/containers/cna/problemTypes/0/descriptions/0/description", "kind": "text", "default": false }
+    ]
+}

@@ -1,0 +1,91 @@
+{
+    "id": "codeberg",
+    "name": "Codeberg",
+    "version": 1,
+    "cacheSeconds": 600,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://codeberg\\.org/(?<owner>[A-Za-z0-9._-]+)/(?<repo>[A-Za-z0-9._-]+)/(?<ispull>pulls)/(?<number>\\d+)",
+            "description": "Pull request links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://codeberg\\.org/(?<owner>[A-Za-z0-9._-]+)/(?<repo>[A-Za-z0-9._-]+)/(?<isissue>issues)/(?<number>\\d+)",
+            "description": "Issue links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://codeberg\\.org/(?<owner>[A-Za-z0-9._-]+)/(?<repo>[A-Za-z0-9._-]+)/commit/(?<sha>[0-9a-f]{7,64})",
+            "description": "Commit links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://codeberg\\.org/(?!(?:api|explore|org|user)/)(?<owner>[A-Za-z0-9._-]+)/(?<repo>[A-Za-z0-9._-]+)(?<isrepo>/?)(?:[?#]|$)",
+            "description": "Repository links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "item",
+            "type": "http",
+            "method": "GET",
+            "when": "{{ispull}}",
+            "url": "https://codeberg.org/api/v1/repos/{{owner}}/{{repo}}/pulls/{{number}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 20000
+        },
+        {
+            "id": "item",
+            "type": "http",
+            "method": "GET",
+            "when": "{{isissue}}",
+            "url": "https://codeberg.org/api/v1/repos/{{owner}}/{{repo}}/issues/{{number}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 20000
+        },
+        {
+            "id": "commit",
+            "type": "http",
+            "method": "GET",
+            "when": "{{sha}}",
+            "url": "https://codeberg.org/api/v1/repos/{{owner}}/{{repo}}/git/commits/{{sha}}?stat=false&verification=false&files=false",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 20000
+        },
+        {
+            "id": "repo",
+            "type": "http",
+            "method": "GET",
+            "unless": "{{number}}{{sha}}",
+            "url": "https://codeberg.org/api/v1/repos/{{owner}}/{{repo}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 20000
+        }
+    ],
+    "fields": [
+        { "key": "title", "label": "Title", "path": "item:/title", "kind": "title", "default": true },
+        { "key": "message", "label": "Message", "path": "commit:/commit/message", "kind": "title", "default": true },
+        { "key": "name", "label": "Name", "path": "repo:/full_name", "kind": "title", "default": true },
+        { "key": "state", "placement": "status", "label": "State", "path": "item:/state", "kind": "badge", "default": true },
+        { "key": "label", "placement": "header", "label": "First label", "path": "item:/labels/0/name", "kind": "badge", "default": true },
+        { "key": "author", "label": "Opened by", "path": "item:/user/login", "kind": "text", "default": true },
+        { "key": "assignee", "label": "Assignee", "path": "item:/assignee/login", "kind": "text", "default": true },
+        { "key": "comments", "label": "Comments", "path": "item:/comments", "kind": "text", "default": true },
+        { "key": "opened", "label": "Opened", "path": "item:/created_at", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "updated", "label": "Updated", "path": "item:/updated_at", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "merged", "label": "Merged", "path": "item:/merged", "kind": "text", "default": true },
+        { "key": "branch", "label": "From branch", "path": "item:/head/label", "kind": "text", "default": true },
+        { "key": "milestone", "label": "Milestone", "path": "item:/milestone/title", "kind": "text", "default": false },
+        { "key": "commitAuthor", "label": "Author", "path": "commit:/commit/author/name", "kind": "text", "default": true },
+        { "key": "committed", "label": "Committed", "path": "commit:/created", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "description", "label": "Description", "path": "repo:/description", "kind": "multiline", "default": true },
+        { "key": "stars", "label": "Stars", "path": "repo:/stars_count", "kind": "text", "default": true },
+        { "key": "openIssues", "label": "Open issues", "path": "repo:/open_issues_count", "kind": "text", "default": true },
+        { "key": "language", "label": "Language", "path": "repo:/language", "kind": "text", "default": true },
+        { "key": "repoUpdated", "label": "Last change", "path": "repo:/updated_at", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "forks", "label": "Forks", "path": "repo:/forks_count", "kind": "text", "default": false }
+    ]
+}

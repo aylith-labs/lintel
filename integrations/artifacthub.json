@@ -1,0 +1,38 @@
+{
+    "id": "artifacthub",
+    "name": "Artifact Hub",
+    "version": 1,
+    "cacheSeconds": 3600,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://artifacthub\\.io/packages/(?<kind>[a-z][a-z0-9-]*)/(?<repo>[a-z0-9][a-z0-9-]*)/(?<name>[A-Za-z0-9][A-Za-z0-9._-]*)",
+            "description": "Package links"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "package",
+            "type": "http",
+            "method": "GET",
+            "url": "https://artifacthub.io/api/v1/packages/{{kind}}/{{repo}}/{{name}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "name", "label": "Name", "path": "package:/name", "kind": "title", "default": true },
+        { "key": "version", "placement": "status", "label": "Newest version", "path": "package:/version", "kind": "badge", "default": true },
+        { "key": "description", "label": "Description", "path": "package:/description", "kind": "multiline", "default": true },
+        { "key": "repository", "label": "Repository", "path": "package:/repository/name", "kind": "text", "default": true },
+        { "key": "appVersion", "label": "App version", "path": "package:/app_version", "kind": "text", "default": true },
+        { "key": "category", "label": "Category", "path": "package:/category_display_name", "kind": "text", "default": true },
+        { "key": "license", "label": "License", "path": "package:/license", "kind": "text", "default": true },
+        { "key": "updated", "label": "Updated", "path": "package:/ts", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "official", "label": "Official", "path": "package:/official", "kind": "text", "default": false },
+        { "key": "critical", "label": "Critical vulnerabilities", "path": "package:/security_report_summary/critical", "kind": "text", "default": false },
+        { "key": "homepage", "label": "Homepage", "path": "package:/home_url", "kind": "text", "default": false }
+    ]
+}

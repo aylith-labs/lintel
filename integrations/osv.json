@@ -1,0 +1,58 @@
+{
+    "id": "osv",
+    "name": "OSV",
+    "version": 1,
+    "cacheSeconds": 3600,
+    "settings": [],
+    "credentials": [],
+    "matchers": [
+        {
+            "kind": "link",
+            "pattern": "^https://osv\\.dev/vulnerability/(?<key>[A-Za-z0-9][A-Za-z0-9:._-]*)",
+            "description": "Vulnerability links"
+        },
+        {
+            "kind": "link",
+            "pattern": "^https://github\\.com/advisories/(?<key>GHSA(?:-[23456789cfghjmpqrvwx]{4}){3})",
+            "description": "GitHub advisory links"
+        },
+        {
+            "kind": "text",
+            "pattern": "\\b(?<key>GHSA(?:-[23456789cfghjmpqrvwx]{4}){3})\\b",
+            "link": "https://osv.dev/vulnerability/{{key}}",
+            "suggested": true,
+            "description": "GitHub advisory IDs in output, like GHSA-jfh8-c2jp-5v3q"
+        }
+    ],
+    "fetch": [
+        {
+            "id": "entry",
+            "type": "http",
+            "method": "GET",
+            "url": "https://api.osv.dev/v1/vulns/{{key}}",
+            "headers": { "Accept": "application/json" },
+            "timeoutMs": 8000
+        }
+    ],
+    "fields": [
+        { "key": "summary", "label": "Summary", "path": "entry:/summary", "kind": "title", "default": true },
+        { "key": "severity", "placement": "status", "label": "Severity", "path": "entry:/database_specific/severity", "kind": "badge", "default": true },
+        { "key": "package", "label": "Package", "path": "entry:/affected/0/package/name", "kind": "text", "default": true },
+        { "key": "ecosystem", "label": "Ecosystem", "path": "entry:/affected/0/package/ecosystem", "kind": "text", "default": true },
+        { "key": "fixed", "label": "Fixed in", "path": "entry:/affected/0/ranges/0/events/-1/fixed", "kind": "text", "default": true },
+        { "key": "alias", "label": "Also known as", "path": "entry:/aliases/0", "kind": "text", "default": true },
+        { "key": "published", "label": "Published", "path": "entry:/published", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "withdrawn", "label": "Withdrawn", "path": "entry:/withdrawn", "kind": "text", "format": "relativeTime", "default": true },
+        { "key": "modified", "label": "Updated", "path": "entry:/modified", "kind": "text", "format": "relativeTime", "default": false }
+    ],
+    "tabs": [
+        {
+            "key": "details",
+            "label": "Details",
+            "kind": "body",
+            "path": "entry:/details",
+            "format": "markdown",
+            "default": true
+        }
+    ]
+}
