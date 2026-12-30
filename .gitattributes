@@ -1,0 +1,4 @@
+# catalogue.json holds the hash of these exact bytes, so no checkout may change them.
+integrations/*.json text eol=lf
+icons/services/*.svg text eol=lf
+catalogue.json text eol=lf

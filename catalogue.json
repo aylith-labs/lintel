@@ -1,0 +1,718 @@
+{
+    "lintel": 1,
+    "integrations": [
+        {
+            "id": "archlinux",
+            "name": "Arch Linux",
+            "kind": "packages",
+            "opens": "Arch and AUR packages",
+            "links": [
+                "archlinux.org"
+            ],
+            "file": "integrations/archlinux.json",
+            "sha256": "6b4ab84a03404b7f8e66d834981aa67e22d91cf905e4ceaf65b5973d8fba9eca",
+            "logo": "icons/services/archlinux.svg",
+            "logoSha256": "a3e2d5832fbac8beed17b7e19c07003d096b7c1e895bb8fe3bb1f647979e80a8"
+        },
+        {
+            "id": "artifacthub",
+            "name": "Artifact Hub",
+            "kind": "packages",
+            "opens": "Helm charts and other packages",
+            "links": [
+                "artifacthub.io"
+            ],
+            "file": "integrations/artifacthub.json",
+            "sha256": "e1aa6f2e865923c37463c22ad937b45aaf02e1fb0bdcff979ae738743fa06c88",
+            "logo": "icons/services/artifacthub.svg",
+            "logoSha256": "0b274d4a1b2e3e282af3e5702d060af4a5e50808c33d4c0a9819add4041807a8"
+        },
+        {
+            "id": "arxiv",
+            "name": "arXiv",
+            "kind": "docs",
+            "opens": "papers",
+            "links": [
+                "arxiv.org"
+            ],
+            "file": "integrations/arxiv.json",
+            "sha256": "cd8b4b3ec8d21fa76c8f42462139d7de3382977f75889db676e48999002b3625",
+            "logo": "icons/services/arxiv.svg",
+            "logoSha256": "69b8e214b4a056f8ee0d72a070cd13792b879f4c2610d916ee5906707377aeed"
+        },
+        {
+            "id": "asana",
+            "name": "Asana",
+            "kind": "issues",
+            "opens": "tasks",
+            "links": [
+                "app.asana.com"
+            ],
+            "file": "integrations/asana.json",
+            "sha256": "4e25ac5800aa7c24dd0e63081dc7f89b43e6bb61bcc8adbdc1bcd7a8a4d44e9c",
+            "logo": "icons/services/asana.svg",
+            "logoSha256": "410e1d6563c7a434ec29601d3c29adf4432de6bc9fe6d2fdfcc4a1a94b55e289"
+        },
+        {
+            "id": "azure-devops",
+            "name": "Azure DevOps",
+            "kind": "code",
+            "opens": "work items, pull requests",
+            "links": [
+                "dev.azure.com",
+                "visualstudio.com"
+            ],
+            "file": "integrations/azure-devops.json",
+            "sha256": "6007bd9c34588043a3948ab9c83507a84def3808df759fa4dfe0b188acbf0e40"
+        },
+        {
+            "id": "bitbucket",
+            "name": "Bitbucket",
+            "kind": "code",
+            "opens": "pull requests, commits",
+            "links": [
+                "bitbucket.org"
+            ],
+            "file": "integrations/bitbucket.json",
+            "sha256": "5c68efb7980a38de5e0aa70dcb701cfea882803413db2bb15b59051e73b40e50",
+            "logo": "icons/services/bitbucket.svg",
+            "logoSha256": "ffe7d1e605f6165a4a0d4248d0fdcdabb98689c5f49ccd2114f13fb08c4a2091"
+        },
+        {
+            "id": "bluesky",
+            "name": "Bluesky",
+            "kind": "chat",
+            "opens": "posts",
+            "links": [
+                "bsky.app"
+            ],
+            "file": "integrations/bluesky.json",
+            "sha256": "0dc84972e73538b9decf81f53557e64f2a8b055ac96862ccad3d165cf876464b",
+            "logo": "icons/services/bluesky.svg",
+            "logoSha256": "e491238e64f67bcb1fa683c51b000cf3de01b962c3e2eaacb43a797c4ad2ca3e"
+        },
+        {
+            "id": "clickup",
+            "name": "ClickUp",
+            "kind": "issues",
+            "opens": "tasks",
+            "links": [
+                "app.clickup.com"
+            ],
+            "file": "integrations/clickup.json",
+            "sha256": "3cf6dcc77a8931783f0636bd24579c0c8d6c4f327c7364ddcea06493e10e0c68",
+            "logo": "icons/services/clickup.svg",
+            "logoSha256": "ea6dae83eceebb64cbdfc28c5dbc8808c22a6292d6ccaccbf8a73b0211286b96"
+        },
+        {
+            "id": "codeberg",
+            "name": "Codeberg",
+            "kind": "code",
+            "opens": "issues, pull requests, repositories",
+            "links": [
+                "codeberg.org"
+            ],
+            "file": "integrations/codeberg.json",
+            "sha256": "3314cd132f54e7f6a7ec974cc67e760a730df6e8d0b1d29af722192aa9c33807",
+            "logo": "icons/services/codeberg.svg",
+            "logoSha256": "d372fa6cb4a08dfba035e04da96b3065a8e238de0e042492900f860aa7fbf000"
+        },
+        {
+            "id": "confluence",
+            "name": "Confluence",
+            "kind": "docs",
+            "opens": "pages, blog posts",
+            "links": [
+                "atlassian.net"
+            ],
+            "file": "integrations/confluence.json",
+            "sha256": "e9197b3d17637edc7711d0614d06567be078279b5be2298acecd6ed2a3815261",
+            "logo": "icons/services/confluence.svg",
+            "logoSha256": "fbdafeed1f99c7fc0536e97085419b1318cd0e2a266e2cf5a2fc36b19ae5a388"
+        },
+        {
+            "id": "crates",
+            "name": "crates.io",
+            "kind": "packages",
+            "opens": "Rust crates",
+            "links": [
+                "crates.io",
+                "docs.rs"
+            ],
+            "file": "integrations/crates.json",
+            "sha256": "29102a7b2a5debb644f0f2520aefa66b19099dea1c481eb73224c7414d46907a"
+        },
+        {
+            "id": "cve",
+            "name": "CVE",
+            "kind": "reference",
+            "opens": "known vulnerabilities",
+            "links": [
+                "cve.mitre.org",
+                "cve.org",
+                "nvd.nist.gov"
+            ],
+            "file": "integrations/cve.json",
+            "sha256": "bb19d07cc73a444532e5e1707285b33a910bea31ce2767005f01792d947f2932"
+        },
+        {
+            "id": "datadog",
+            "name": "Datadog",
+            "kind": "monitoring",
+            "opens": "monitors, dashboards",
+            "links": [
+                "datadoghq.com",
+                "datadoghq.eu"
+            ],
+            "file": "integrations/datadog.json",
+            "sha256": "999b0f5bd6726e07eb2fe8e22a57af64f5f0c467cce7b7152bf093109449a8b1",
+            "logo": "icons/services/datadog.svg",
+            "logoSha256": "2809cdb21e11066bfc428ee43898cb3aba3789d5e71ee1f897cc745c86761926"
+        },
+        {
+            "id": "devto",
+            "name": "DEV",
+            "kind": "docs",
+            "opens": "posts",
+            "links": [
+                "dev.to"
+            ],
+            "file": "integrations/devto.json",
+            "sha256": "a2ca06efe5a23649a1011d979d4a9ee78fc718deb37539dfe0b9e6704b9234c8",
+            "logo": "icons/services/devto.svg",
+            "logoSha256": "2e92a434bffce1adf500786b24ce931f843e9d8e96f808a5f6e966bc78cd75ca"
+        },
+        {
+            "id": "docker-hub",
+            "name": "Docker Hub",
+            "kind": "packages",
+            "opens": "container images",
+            "links": [
+                "hub.docker.com"
+            ],
+            "file": "integrations/docker-hub.json",
+            "sha256": "704f4bda257265a10b80f0b32b69fc1ca9d6a9c5bd87cd10d4d0ff23b522cc38",
+            "logo": "icons/services/docker-hub.svg",
+            "logoSha256": "93b48b274d036d196aebf65a7c321ee60fe0c9c0ba9c8cd49e7efa786c109935"
+        },
+        {
+            "id": "doi",
+            "name": "DOI",
+            "kind": "docs",
+            "opens": "papers, books, datasets",
+            "links": [
+                "doi.org"
+            ],
+            "file": "integrations/doi.json",
+            "sha256": "1ef31ff832b1c41dabd1242bf52f25a5e3b660dd7d0483a7a43becf83e89b4ab",
+            "logo": "icons/services/doi.svg",
+            "logoSha256": "88bdb947ab7cf41929ffb9917e70c78a45a5a9bca3f9f1646245f9046d2237db"
+        },
+        {
+            "id": "endoflife",
+            "name": "endoflife.date",
+            "kind": "reference",
+            "opens": "release and support dates",
+            "links": [
+                "endoflife.date"
+            ],
+            "file": "integrations/endoflife.json",
+            "sha256": "820944315e31a03f49e8f5b394ce56a3f224e6cb0874e458dde5fc14c98bdd54"
+        },
+        {
+            "id": "figma",
+            "name": "Figma",
+            "kind": "design",
+            "opens": "design files",
+            "links": [
+                "figma.com"
+            ],
+            "file": "integrations/figma.json",
+            "sha256": "802ebde28d3acffd7b62bedae0a5af22ba2ef58de274cf8b028d54fd4d76c68f",
+            "logo": "icons/services/figma.svg",
+            "logoSha256": "a4c6596c241640c308cf037e825eec49ea2ed161c8f3ed550748940d8e982ff2"
+        },
+        {
+            "id": "flathub",
+            "name": "Flathub",
+            "kind": "packages",
+            "opens": "Linux apps",
+            "links": [
+                "flathub.org"
+            ],
+            "file": "integrations/flathub.json",
+            "sha256": "f8ae814f402fc057a210cd76d17cdd936327a8a44f83f32bc4bf75b8857fe401",
+            "logo": "icons/services/flathub.svg",
+            "logoSha256": "e1b747391fc2ba26e4ac30ef703006eece0d36bedf631bc64e71661a17ca2654"
+        },
+        {
+            "id": "github",
+            "name": "GitHub",
+            "kind": "code",
+            "opens": "issues, pull requests, commits",
+            "links": [
+                "github.com"
+            ],
+            "file": "integrations/github.json",
+            "sha256": "96c9eed722cd466b41c16f85c6da75a1cdaed4721b98d2378fe2f204af37de2e",
+            "logo": "icons/services/github.svg",
+            "logoSha256": "abdb620acbc29daf281e1f616fe41f1a9376bcb76e5ccc5fcca0fe09224b38b1"
+        },
+        {
+            "id": "gitlab",
+            "name": "GitLab",
+            "kind": "code",
+            "opens": "merge requests, issues, commits",
+            "links": [
+                "gitlab.com"
+            ],
+            "file": "integrations/gitlab.json",
+            "sha256": "b8f164070677466957eb7201cbc9d5ee973c60162011dc2f4e53b33cea72e36a",
+            "logo": "icons/services/gitlab.svg",
+            "logoSha256": "90958a5451c44efd40122757ba09d172fda1a8f7ab1a93142ad366ee521510e8"
+        },
+        {
+            "id": "go",
+            "name": "Go packages",
+            "kind": "packages",
+            "opens": "Go modules",
+            "links": [
+                "pkg.go.dev"
+            ],
+            "file": "integrations/go.json",
+            "sha256": "f2343a236592d7bf2d023ff3ad0cdb252c3ea8a1dd51c24accd75de1467e9a4e",
+            "logo": "icons/services/go.svg",
+            "logoSha256": "c0c397d3062a3be651e8e7024e64c604559361b016ad76df12447bf172760d99"
+        },
+        {
+            "id": "hackernews",
+            "name": "Hacker News",
+            "kind": "chat",
+            "opens": "stories, comments",
+            "links": [
+                "news.ycombinator.com"
+            ],
+            "file": "integrations/hackernews.json",
+            "sha256": "f5703103d7fa6f411189c940ec019a4d8ce9e808809ae961a2b7f6ed58e7308a"
+        },
+        {
+            "id": "hex",
+            "name": "Hex",
+            "kind": "packages",
+            "opens": "Elixir and Erlang packages",
+            "links": [
+                "hex.pm",
+                "hexdocs.pm"
+            ],
+            "file": "integrations/hex.json",
+            "sha256": "8894fcbfaedad109ec6a284b478beb37682f118c1476a2317e6523db25300d35"
+        },
+        {
+            "id": "homebrew",
+            "name": "Homebrew",
+            "kind": "packages",
+            "opens": "formulae, casks",
+            "links": [
+                "formulae.brew.sh"
+            ],
+            "file": "integrations/homebrew.json",
+            "sha256": "c477e15998843cb1364aa5f39fcdc6ab375e4a1a690290c6200e497b80893098",
+            "logo": "icons/services/homebrew.svg",
+            "logoSha256": "f956bc4559155e3130e3e9ac5c249f268eb38670829ae510cc8b93f6eaca7383"
+        },
+        {
+            "id": "huggingface",
+            "name": "Hugging Face",
+            "kind": "data",
+            "opens": "models, datasets, spaces",
+            "links": [
+                "huggingface.co"
+            ],
+            "file": "integrations/huggingface.json",
+            "sha256": "e02b300464e2594babb189db457632d76c5a7f7b8f88d7a9fb6b9bbc95eebcb1",
+            "logo": "icons/services/huggingface.svg",
+            "logoSha256": "6ced531aafc55003e503d7ab088dfb7c1cc061c403f5bac7694b5df5abbaf283"
+        },
+        {
+            "id": "jira",
+            "name": "Jira",
+            "kind": "issues",
+            "opens": "issues",
+            "links": [
+                "atlassian.net"
+            ],
+            "file": "integrations/jira.json",
+            "sha256": "9126d2850ef2709d8dd2a456d0f4020a43338aced05c4791f04a396486f4a1fa",
+            "logo": "icons/services/jira.svg",
+            "logoSha256": "5aaf941886a2ea740b0371ab74e606192b3a6c887b2fa22d4f8685c62ec81fdd"
+        },
+        {
+            "id": "jsr",
+            "name": "JSR",
+            "kind": "packages",
+            "opens": "JavaScript packages",
+            "links": [
+                "jsr.io"
+            ],
+            "file": "integrations/jsr.json",
+            "sha256": "e0143ef26ce96d020dbc29ae50554659e9b308e835abcf97a56cae2b032d4997",
+            "logo": "icons/services/jsr.svg",
+            "logoSha256": "33efbe8480076a648f4957149e7c83c23ecf7956ae06ae5f7d6d2da786b233c0"
+        },
+        {
+            "id": "linear",
+            "name": "Linear",
+            "kind": "issues",
+            "opens": "issues",
+            "links": [
+                "linear.app"
+            ],
+            "file": "integrations/linear.json",
+            "sha256": "a8b98d7e2f999d6b5fe05d1a5712f5129ced6639f8ea9421086c3cb20f3992dc",
+            "logo": "icons/services/linear.svg",
+            "logoSha256": "aff4bbe00efcc7eb650f3e7b8a11f94c94f97c6b70de528ce9ecc5d7763206a2"
+        },
+        {
+            "id": "lobsters",
+            "name": "Lobsters",
+            "kind": "chat",
+            "opens": "stories",
+            "links": [
+                "lobste.rs"
+            ],
+            "file": "integrations/lobsters.json",
+            "sha256": "3b42e1ec8100934312c4614bd4b4d24beadf39a378f4fd1310aca1bf6a937fd1"
+        },
+        {
+            "id": "maven",
+            "name": "Maven Central",
+            "kind": "packages",
+            "opens": "Java packages",
+            "links": [
+                "central.sonatype.com",
+                "mvnrepository.com",
+                "search.maven.org"
+            ],
+            "file": "integrations/maven.json",
+            "sha256": "9d9af51e45361249af33bec18133e7fc27ab1129867051fbd6ee28af7ca2ee95"
+        },
+        {
+            "id": "bugzilla",
+            "name": "Mozilla Bugzilla",
+            "kind": "issues",
+            "opens": "Mozilla bugs",
+            "links": [
+                "bugzil.la",
+                "bugzilla.mozilla.org"
+            ],
+            "file": "integrations/bugzilla.json",
+            "sha256": "3d580e019723e550c2a5626d92765e9ed4708bb71e7af3897c7470bba2ec5bb0"
+        },
+        {
+            "id": "notion",
+            "name": "Notion",
+            "kind": "docs",
+            "opens": "pages",
+            "links": [
+                "notion.com",
+                "notion.site",
+                "notion.so"
+            ],
+            "file": "integrations/notion.json",
+            "sha256": "c33342bfdf34858b30889fd460fb2ae6286c0aa3f74f03b4cd18b19b8b9bec56",
+            "logo": "icons/services/notion.svg",
+            "logoSha256": "47ba0eebe53bb897f101675978667ab8cefbb70ac12120c57aebb363d86c550b"
+        },
+        {
+            "id": "npm",
+            "name": "npm",
+            "kind": "packages",
+            "opens": "JavaScript packages",
+            "links": [
+                "npmjs.com"
+            ],
+            "file": "integrations/npm.json",
+            "sha256": "dbb1b1ffde381f458249b46d766466649b6580390dd0f43413da89176964aab4",
+            "logo": "icons/services/npm.svg",
+            "logoSha256": "9f9e8ab6eb942511d37c6953b51a6fd6c72e8d2e4c79094b696bc68541353323"
+        },
+        {
+            "id": "nuget",
+            "name": "NuGet",
+            "kind": "packages",
+            "opens": ".NET packages",
+            "links": [
+                "nuget.org"
+            ],
+            "file": "integrations/nuget.json",
+            "sha256": "9635e1e20f5dc19af40fd1b029f3b579e546cc9f324c4c8057efb87571c684a4",
+            "logo": "icons/services/nuget.svg",
+            "logoSha256": "dcba10125bcc00603c0f111c411c39323842d1f396479143bed3dc4563f2d756"
+        },
+        {
+            "id": "openlibrary",
+            "name": "Open Library",
+            "kind": "media",
+            "opens": "books",
+            "links": [
+                "openlibrary.org"
+            ],
+            "file": "integrations/openlibrary.json",
+            "sha256": "3e31fc08ba2776328e93c6b136115e5206149515faa202c9a05cd438ecdedfb5"
+        },
+        {
+            "id": "openvsx",
+            "name": "Open VSX",
+            "kind": "packages",
+            "opens": "editor extensions",
+            "links": [
+                "open-vsx.org"
+            ],
+            "file": "integrations/openvsx.json",
+            "sha256": "aab0c7f61b8db00dd0f9fbfb63ae8cc30d3205e46e9b8e5e8bb752f61570643d",
+            "logo": "icons/services/openvsx.svg",
+            "logoSha256": "4fa103271f1896f0c83706b59005e100c07b9e21d74022708a91ad508bf41f51"
+        },
+        {
+            "id": "osv",
+            "name": "OSV",
+            "kind": "reference",
+            "opens": "security advisories",
+            "links": [
+                "github.com",
+                "osv.dev"
+            ],
+            "file": "integrations/osv.json",
+            "sha256": "adc69c7bae54c420c6586b7138d13f5db01396b24187bfb25dbc249d61c68173"
+        },
+        {
+            "id": "pagerduty",
+            "name": "PagerDuty",
+            "kind": "monitoring",
+            "opens": "incidents",
+            "links": [
+                "pagerduty.com"
+            ],
+            "file": "integrations/pagerduty.json",
+            "sha256": "231500aaf7d6ac889de7ae9b8e89655ff631c117fae37d7160269981ad29a337",
+            "logo": "icons/services/pagerduty.svg",
+            "logoSha256": "d6fd6f4d15c96dea9a6032bb055411cac00887a08265bf6297650e6b006bb9e7"
+        },
+        {
+            "id": "pub",
+            "name": "pub.dev",
+            "kind": "packages",
+            "opens": "Dart and Flutter packages",
+            "links": [
+                "pub.dev"
+            ],
+            "file": "integrations/pub.json",
+            "sha256": "32ec190e68992f427771b9dcbe7eec151d9108e3186c599648f7916bdfc5a77f"
+        },
+        {
+            "id": "pypi",
+            "name": "PyPI",
+            "kind": "packages",
+            "opens": "Python packages",
+            "links": [
+                "pypi.org"
+            ],
+            "file": "integrations/pypi.json",
+            "sha256": "07a1b2ce2312fc2cc13153eb9be943529f069961c603fa3f74e0a34880194387",
+            "logo": "icons/services/pypi.svg",
+            "logoSha256": "9331f6ea06378a41d01b33a14fad8d59dd113d3167c799c2a764a2cf79407a05"
+        },
+        {
+            "id": "rfc",
+            "name": "RFC Editor",
+            "kind": "reference",
+            "opens": "internet standards",
+            "links": [
+                "datatracker.ietf.org",
+                "rfc-editor.org",
+                "tools.ietf.org"
+            ],
+            "file": "integrations/rfc.json",
+            "sha256": "97f17b7e4b32a5c439a960042a06e2d842e04b149c893af8e09ecc462343053c"
+        },
+        {
+            "id": "rubygems",
+            "name": "RubyGems",
+            "kind": "packages",
+            "opens": "Ruby gems",
+            "links": [
+                "rubygems.org"
+            ],
+            "file": "integrations/rubygems.json",
+            "sha256": "4023610c4f49f62f5239109666426b7efc35b91502e0759b870c7acbbd86fd67",
+            "logo": "icons/services/rubygems.svg",
+            "logoSha256": "8a6aa2c33a671ab7233a0e15c6baddf2f5d7b8d89a928c92e85206c3a6d315c7"
+        },
+        {
+            "id": "sentry",
+            "name": "Sentry",
+            "kind": "monitoring",
+            "opens": "issues",
+            "links": [
+                "sentry.io"
+            ],
+            "file": "integrations/sentry.json",
+            "sha256": "71b07c03ffc1422c7ab2a8b0aa3e49f19eb0bf90d24bc0a6aa97ffa7c5385ad7",
+            "logo": "icons/services/sentry.svg",
+            "logoSha256": "17b3c553b5a9b641a066267bed3ff2ce78093f7d679f2a74cd5fe795b5c03b41"
+        },
+        {
+            "id": "shefrd",
+            "name": "shefrd",
+            "kind": "agents",
+            "opens": "panes",
+            "links": [],
+            "file": "integrations/shefrd.json",
+            "sha256": "3ca5225b814d93e0ab8d141ad897e785fc9b63a088bc0d9437e7f02f0f2304c3",
+            "logo": "icons/services/shefrd.svg",
+            "logoSha256": "d836656908973237e3bb6c86f7179eb40dbb61f801912a626cff6ce2b91f67cb"
+        },
+        {
+            "id": "shortcut",
+            "name": "Shortcut",
+            "kind": "issues",
+            "opens": "stories",
+            "links": [
+                "app.shortcut.com"
+            ],
+            "file": "integrations/shortcut.json",
+            "sha256": "ddb58d214b8e4cb05e2c94336db570f81ec63fd4c8bbbbc19b7a037413169f16",
+            "logo": "icons/services/shortcut.svg",
+            "logoSha256": "7c89c212752fca1346e687e5ee60220a48fcd880d4c1c7505d7fb06292e715ab"
+        },
+        {
+            "id": "slack",
+            "name": "Slack",
+            "kind": "chat",
+            "opens": "messages",
+            "links": [
+                "slack.com"
+            ],
+            "file": "integrations/slack.json",
+            "sha256": "6da126df962e8935a5041d9a15625043f9247f1d3ebde2e00f69fd3fd63eafeb",
+            "logo": "icons/services/slack.svg",
+            "logoSha256": "40f3fd4a6ab2843b51ddf1911ec23267b72b0eb67c6a38ecc82a5f0be7390c1e"
+        },
+        {
+            "id": "spotify",
+            "name": "Spotify",
+            "kind": "media",
+            "opens": "tracks, albums, playlists, podcasts",
+            "links": [
+                "open.spotify.com"
+            ],
+            "file": "integrations/spotify.json",
+            "sha256": "d27127fd3d097c24251e743e14688d17f462c960aa1f30c1df00af53a227da85",
+            "logo": "icons/services/spotify.svg",
+            "logoSha256": "d2cb55db0be10945e0fdc14686255c2bd445dbfe102e9e7f4cb608d7c0be917d"
+        },
+        {
+            "id": "stackoverflow",
+            "name": "Stack Overflow",
+            "kind": "reference",
+            "opens": "questions, answers",
+            "links": [
+                "askubuntu.com",
+                "serverfault.com",
+                "stackexchange.com",
+                "stackoverflow.com",
+                "superuser.com"
+            ],
+            "file": "integrations/stackoverflow.json",
+            "sha256": "f1cda3e1ed4793ac8bb32da28bb179af6058deb6ca07bda926b52a55545a2f4d",
+            "logo": "icons/services/stackoverflow.svg",
+            "logoSha256": "f4dc7252f31db0148b0890b36ae05b855b9ae7082a3cf25ec85f5f4d54e779df"
+        },
+        {
+            "id": "stith",
+            "name": "Stith",
+            "kind": "agents",
+            "opens": "agent sessions",
+            "links": [],
+            "file": "integrations/stith.json",
+            "sha256": "ab7404772cd0062a8ef8123bbf18c0dc629c0b021cab7c77ca437858a67b3c0c"
+        },
+        {
+            "id": "terraform",
+            "name": "Terraform Registry",
+            "kind": "packages",
+            "opens": "providers, modules",
+            "links": [
+                "registry.terraform.io"
+            ],
+            "file": "integrations/terraform.json",
+            "sha256": "9f05bbe0230b4614b0ed7e0f48a06403b3e161d07b0e12a3cc610f19fb26d26e",
+            "logo": "icons/services/terraform.svg",
+            "logoSha256": "c4fea7a0e7ec2b36fe40a160ff5f46cb44c4a24a6a7c736e02e3c3c6d4110bce"
+        },
+        {
+            "id": "trello",
+            "name": "Trello",
+            "kind": "issues",
+            "opens": "cards",
+            "links": [
+                "trello.com"
+            ],
+            "file": "integrations/trello.json",
+            "sha256": "1aae8d80e744f4b08f1a6f656b53e2a662bd5e633b426d0d7f1967f49c1a591b",
+            "logo": "icons/services/trello.svg",
+            "logoSha256": "f5c031ab5acc32ac0ad7d10e2be9fe70d4c0ece9985741bfa449b846680ef6b0"
+        },
+        {
+            "id": "unblocked",
+            "name": "Unblocked Code",
+            "kind": "agents",
+            "opens": "coding tasks",
+            "links": [
+                "getunblocked.com"
+            ],
+            "file": "integrations/unblocked.json",
+            "sha256": "86818ce36a854824c4ad4f6701af782bc458433bdc15e8807c5bcf7296138449"
+        },
+        {
+            "id": "vimeo",
+            "name": "Vimeo",
+            "kind": "media",
+            "opens": "videos",
+            "links": [
+                "vimeo.com"
+            ],
+            "file": "integrations/vimeo.json",
+            "sha256": "aa4e56351d9b0dd175a748a1c9acbdf15cac8f67184f9b3fd78adf7f3b4bbd91",
+            "logo": "icons/services/vimeo.svg",
+            "logoSha256": "dcdd3509f749c156e855b1e78344cc60fbfc48b4086be7613e8335409ac9652e"
+        },
+        {
+            "id": "wikipedia",
+            "name": "Wikipedia",
+            "kind": "reference",
+            "opens": "articles",
+            "links": [
+                "wikipedia.org"
+            ],
+            "file": "integrations/wikipedia.json",
+            "sha256": "1ad1e0f06f58c5e275f1583b530c620682acc98bbe0acde69cca72ca1916758c",
+            "logo": "icons/services/wikipedia.svg",
+            "logoSha256": "bca9147d2fe226289f0692b886e8bc858d1ef39972c7245e392ed6f514b52817"
+        },
+        {
+            "id": "youtube",
+            "name": "YouTube",
+            "kind": "media",
+            "opens": "videos, playlists",
+            "links": [
+                "youtu.be",
+                "youtube.com"
+            ],
+            "file": "integrations/youtube.json",
+            "sha256": "81413507cf1e075439d41d56f6c9f7d88a14df5f457e3b3d2dec98f73c4c91d9",
+            "logo": "icons/services/youtube.svg",
+            "logoSha256": "2386c20bda190dc3d40b9afebd09f30e87787413e08f84d6528c0dbbdddc0d85"
+        }
+    ]
+}

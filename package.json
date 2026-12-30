@@ -5,9 +5,10 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "test": "node conformance/run.mjs && node conformance/hosts.test.mjs && node conformance/sync-presets.mjs --check && node conformance/presets.test.mjs && node conformance/sync-file-types.mjs --check && node conformance/contributions.test.mjs && node conformance/paths.test.mjs && node conformance/accounts.test.mjs",
+    "test": "node conformance/run.mjs && node conformance/hosts.test.mjs && node conformance/sync-presets.mjs --check && node conformance/presets.test.mjs && node conformance/sync-file-types.mjs --check && node conformance/contributions.test.mjs && node conformance/paths.test.mjs && node conformance/accounts.test.mjs && node conformance/sync-catalogue.mjs --check && node conformance/catalogue.test.mjs",
     "sync:presets": "node conformance/sync-presets.mjs",
     "sync:file-types": "node conformance/sync-file-types.mjs",
+    "sync:catalogue": "node conformance/sync-catalogue.mjs",
     "preset:add": "node conformance/add-preset.mjs",
     "sync:paths": "node conformance/sync-paths.mjs"
   },
@@ -17,6 +18,8 @@
     "schema",
     "presets.json",
     "integrations",
+    "catalogue.json",
+    "catalogue",
     "conformance",
     "file-types.json",
     "icons",

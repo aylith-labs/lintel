@@ -56,6 +56,7 @@ try {
         if(newManifest) writeFileSync(join(root,'integrations',`${integration}.json`),JSON.stringify(newManifest,null,4)+'\n');
         catalog.presets.push(preset);
         writeFileSync(join(root,'presets.json'),JSON.stringify(catalog,null,4)+'\n');
+        if(newManifest) console.log(`Add a line for ${integration} to catalogue/about.json and run npm run sync:catalogue.`);
         console.log('Saved. Run npm test, then open a pull request. See CONTRIBUTING.md for host synchronization.');
     }
 } finally { reader?.close(); }

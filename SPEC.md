@@ -209,7 +209,34 @@ run with no available host directory validates only the canonical data.
 Where a host cannot ship the canonical copy, the divergence goes in `conformance/allowances.json`
 with a reason **about the host**. "Not synced yet" is not a reason; it is the finding.
 
-## 12. Still open
+## 12. The catalogue
+
+`catalogue.json` lists every integration in this repository, so a host can offer more than it ships
+and download one when a person adds it. Each entry has:
+
+| Key | Meaning |
+|---|---|
+| `id`, `name` | As in the manifest. |
+| `kind` | One word to group by, such as `issues` or `packages`. A host **MUST** accept one it does not know. |
+| `opens` | What its links lead to, in a few words. |
+| `links` | Host names it takes links to. Each stands for itself and every host under it. One host can be in several entries, and the list is empty where no public site is involved. |
+| `file`, `sha256` | The manifest, relative to `catalogue.json`, and the SHA-256 of its bytes in lower-case hex. |
+| `logo`, `logoSha256` | The same for an SVG logo. Both are left out when there is none. |
+
+`links` is for finding an integration by a pasted link. It is not a guard: only a manifest's own
+matchers decide what it takes ([§9](#9-host-guarding)).
+
+- A host **MUST** compare a downloaded file with its hash before reading it, and **MUST NOT** use one
+  that differs.
+- The hash shows that a file is the one listed. It says nothing about whether to trust it. A host
+  **MUST** treat a downloaded manifest as one the person added, never as a built-in one, and
+  **MUST** list what it reaches before it is used ([§10](#10-capabilities-and-consent)).
+- A host **MUST NOT** replace a manifest in use with a newer one that reaches more until the person
+  has seen what changed.
+- A host **MUST** treat a logo as an untrusted picture: no scripts, and nothing loaded from elsewhere.
+- A host **MUST** refuse a catalogue whose `lintel` names a major it does not implement.
+
+## 13. Still open
 
 Named so they are not mistaken for settled: [§10](#10-capabilities-and-consent) capabilities and
 consent; a redaction guarantee stronger than §9's prose; whether `html` earns a sandbox story or

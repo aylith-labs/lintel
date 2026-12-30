@@ -43,6 +43,7 @@ That is the whole idea. `ACME-8209` in a build log is now hoverable, and the car
 | [`file-types.json`](file-types.json) | Shared language names, extensions, filenames, icons, file groups and platform reveal labels. |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Propose a preset or add one with `npm run preset:add`; no terminal build required. |
 | [`integrations/`](integrations/) | The canonical manifests. Hosts sync from here. |
+| [`catalogue.json`](catalogue.json) | Every integration with its kind, what it opens, its hosts, its logo and the hash of its file, for a host that downloads one when it is added. |
 | [`conformance/`](conformance/) | Canonical data and host manifest parity checks. |
 
 ## Who implements it
