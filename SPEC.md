@@ -1,8 +1,8 @@
 # The Lintel standard, version 1
 
 **Status: draft.** Windows Terminal, Torbie and shefrd are documented consumers. The conformance suite
-checks manifest copies when their directories are available; it does not prove runtime behavior.
-Shefrd produces addresses described by a Lintel manifest, but is not checked as a host by the suite.
+checks the manifest copies of all three when their directories are available; it does not prove
+runtime behavior. shefrd is also a producer: its own addresses are described by a manifest here.
 
 A **manifest** is a JSON document that teaches a terminal to recognise a reference in its output,
 look it up, and show what it found. The terminal executes; the manifest only describes.
