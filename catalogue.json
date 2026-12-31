@@ -254,7 +254,7 @@
                 "github.com"
             ],
             "file": "integrations/github.json",
-            "sha256": "96c9eed722cd466b41c16f85c6da75a1cdaed4721b98d2378fe2f204af37de2e",
+            "sha256": "f51f262f3632d6dd3d221af6778872fa0fa7ea84d9a711f335f29020624ac9fc",
             "logo": "icons/services/github.svg",
             "logoSha256": "abdb620acbc29daf281e1f616fe41f1a9376bcb76e5ccc5fcca0fe09224b38b1"
         },

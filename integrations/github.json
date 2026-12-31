@@ -10,7 +10,7 @@
             "label": "Pinned organizations",
             "placeholder": "Organization or account",
             "default": "",
-            "description": "Tried first, in this order, to resolve repo#number. Organizations your account can reach are tried after these automatically; pin one only to win a tie between two that share a repository name.",
+            "description": "Where a reference such as web#142 is looked for first, since it does not say whose repository it is. The organizations your account can reach are tried after these. Pin one when two of them have a repository of the same name.",
             "required": false,
             "editor": "github-owners"
         },
@@ -35,7 +35,7 @@
         {
             "key": "token",
             "label": "Personal access token",
-            "description": "Optional. The GitHub CLI is tried first: if `gh auth token` returns a token, this is never used. Create a fine-grained token at github.com/settings/tokens with read-only Contents, Issues, Pull requests and Checks access.",
+            "description": "Only needed when the gh command is not signed in on this computer. Create a fine-grained token at github.com/settings/tokens that can read contents, issues, pull requests and checks.",
             "secret": true,
             "required": false
         }
