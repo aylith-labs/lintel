@@ -1,0 +1,218 @@
+[
+  {
+    "name": "a path broken inside a box",
+    "kind": "windows",
+    "rows": [
+      "│ i need you to implement                                                     │",
+      "│ C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\446265019374\\scratchpad\\shefrd-li │",
+      "│ ntel-prompt.md as soon as the other one is done                             │"
+    ],
+    "link": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\446265019374\\scratchpad\\shefrd-li",
+    "text": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\446265019374\\scratchpad\\shefrd-lintel-prompt.md"
+  },
+  {
+    "name": "an address over three rows",
+    "kind": "url",
+    "rows": [
+      "  Open this page to sign in:    ",
+      "  https://example.com/oauth/auth",
+      "  orize?client_id=9d1c250a&scope",
+      "  =user%3Aprofile&state=Xy_z9   ",
+      "                                "
+    ],
+    "link": "https://example.com/oauth/auth",
+    "text": "https://example.com/oauth/authorize?client_id=9d1c250a&scope=user%3Aprofile&state=Xy_z9"
+  },
+  {
+    "name": "a terminal inside a pane fills every column",
+    "kind": "posix",
+    "rows": [
+      "$ less /var/log/app/2026/serv",
+      "er-2026-12-31.log            ",
+      "$                            "
+    ],
+    "link": "/var/log/app/2026/serv",
+    "text": "/var/log/app/2026/server-2026-12-31.log"
+  },
+  {
+    "name": "a hanging indent",
+    "kind": "posix",
+    "rows": [
+      "● Wrote /home/user/projects/shop/src/cart/",
+      "  checkout/summary.tsx with two changes   "
+    ],
+    "link": "/home/user/projects/shop/src/cart/",
+    "text": "/home/user/projects/shop/src/cart/checkout/summary.tsx"
+  },
+  {
+    "name": "the full stop after it is not part of it",
+    "kind": "posix",
+    "rows": [
+      "  /home/user/projects/shop/src/components/",
+      "  summary.tsx. Done.                      "
+    ],
+    "link": "/home/user/projects/shop/src/components/",
+    "text": "/home/user/projects/shop/src/components/summary.tsx"
+  },
+  {
+    "name": "broken right before an extension",
+    "kind": "posix",
+    "rows": [
+      "│ /home/user/projects/shop/notes │",
+      "│ .md                            │"
+    ],
+    "link": "/home/user/projects/shop/notes",
+    "text": "/home/user/projects/shop/notes.md"
+  },
+  {
+    "name": "broken right after the dot, which a path never ends on",
+    "kind": "posix",
+    "rows": [
+      "│ /home/user/projects/shop/notes. │",
+      "│ md                              │"
+    ],
+    "link": "/home/user/projects/shop/notes",
+    "text": "/home/user/projects/shop/notes.md"
+  },
+  {
+    "name": "wide glyphs count as two columns",
+    "kind": "posix",
+    "rows": [
+      "│ /home/user/メ￿モ￿/shop/no │",
+      "│ tes.md                  │"
+    ],
+    "link": "/home/user/メ￿モ￿/shop/no",
+    "text": "/home/user/メモ/shop/notes.md"
+  },
+  {
+    "name": "the next row is a sentence",
+    "kind": "url",
+    "rows": [
+      "│ https://example.com/settings/billing │",
+      "│ Press Enter to open it               │"
+    ],
+    "link": "https://example.com/settings/billing",
+    "text": null
+  },
+  {
+    "name": "an ordinary word follows",
+    "kind": "url",
+    "rows": [
+      "  see https://example.com/settings/a",
+      "  and then sign in again            "
+    ],
+    "link": "https://example.com/settings/a",
+    "text": null
+  },
+  {
+    "name": "the row is not full",
+    "kind": "url",
+    "rows": [
+      "https://example.com/a                         ",
+      "part-two.html is something else               "
+    ],
+    "link": "https://example.com/a",
+    "text": null
+  },
+  {
+    "name": "a list of addresses",
+    "kind": "url",
+    "rows": [
+      "│ https://example.com/one │",
+      "│ https://example.com/two │"
+    ],
+    "link": "https://example.com/one",
+    "text": null
+  },
+  {
+    "name": "a list of paths",
+    "kind": "posix",
+    "rows": [
+      "│ /home/user/one.md │",
+      "│ /home/user/two.md │"
+    ],
+    "link": "/home/user/one.md",
+    "text": null
+  },
+  {
+    "name": "a list of files",
+    "kind": "posix",
+    "rows": [
+      "│ /home/user/one.md │",
+      "│ README.md         │"
+    ],
+    "link": "/home/user/one.md",
+    "text": null
+  },
+  {
+    "name": "the box ends",
+    "kind": "posix",
+    "rows": [
+      "│ /home/user/projects/shop/no │",
+      "╰─────────────────────────────╯"
+    ],
+    "link": "/home/user/projects/shop/no",
+    "text": null
+  },
+  {
+    "name": "a column of a table",
+    "kind": "posix",
+    "rows": [
+      "| /home/user/projects | 12 files |",
+      "| total-size          | 3 MB     |"
+    ],
+    "link": "/home/user/projects",
+    "text": null
+  },
+  {
+    "name": "cut short by the program",
+    "kind": "posix",
+    "rows": [
+      "  /home/user/projects/shop/src/compo…",
+      "  ✗ 2 failed                         "
+    ],
+    "link": "/home/user/projects/shop/src/compo…",
+    "text": null
+  },
+  {
+    "name": "a row beside it goes on further",
+    "kind": "url",
+    "rows": [
+      "  The address of the page is as follows:",
+      "  https://example.com/settings/billi    ",
+      "  ng-2026                               "
+    ],
+    "link": "https://example.com/settings/billi",
+    "text": null
+  },
+  {
+    "name": "another indent",
+    "kind": "posix",
+    "rows": [
+      "  /home/user/projects/shop/src/cart/lis",
+      "      t-of-things.md                   "
+    ],
+    "link": "/home/user/projects/shop/src/cart/lis",
+    "text": null
+  },
+  {
+    "name": "the next row belongs to something else",
+    "kind": "posix",
+    "rows": [
+      "│ /home/user/projects/shop/no │",
+      "  tes.md                       "
+    ],
+    "link": "/home/user/projects/shop/no",
+    "text": null
+  },
+  {
+    "name": "a word that would have fitted was not broken",
+    "kind": "posix",
+    "rows": [
+      "  please look at /home/user/src ",
+      "  x/y.md                        "
+    ],
+    "link": "/home/user/src",
+    "text": null
+  }
+]

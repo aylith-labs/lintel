@@ -41,6 +41,31 @@ budget. Paths are data, never shell command text.
    remote. A remote path is previewed only through a remote reader (SPEC.md, "Host
    file-preview capability"), and only when the pane is known to be on that machine.
 
+## Links over several rows
+
+A terminal knows when it wrapped a row itself. A program that wraps its own text, inside a box
+or with an indent, prints separate rows, and a pattern finds a link that stops at the edge:
+
+```text
+│ C:\Users\user\AppData\Local\Temp\scratchpad\shefrd-li │
+│ ntel-prompt.md as soon as the other one is done      │
+```
+
+`linkRows.ts` and `LinkRows.h` find the rest. The host gives them its rows, one character for
+each column, and runs its own pattern again on the joined text. A link goes on in the next row
+only when all of this is true:
+
+1. It reaches the edge: the side of a box, or the end of the row, at most four blank columns away.
+   No row next to it goes on further.
+2. The next row has the same sides and the same or a hanging indent.
+3. The whole word would not have fitted in one row. A word that fits is moved, not broken.
+   Rows without a single blank column are the exception: a terminal inside a terminal breaks those.
+4. The next row does not begin like a link, a file of a list, a sentence or a common word.
+
+A host underlines every part, opens the joined text from any of them, and leaves out the blank
+columns and the sides of the box between them. `wrappedLinks.json` has the cases. Joining is a
+guess from looks, so an OSC 8 link always wins over it.
+
 Hosts provide distribution names and home directories from their registry/session
 context (a WSL home comes from the distribution's default user and its
 `/etc/passwd`, read over the file system, never by starting a shell) and perform

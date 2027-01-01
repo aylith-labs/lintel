@@ -10,7 +10,9 @@ if (!args.includes('--terminal') && !args.includes('--torbie')) throw new Error(
 const banner = '// Shared from Lintel paths/. Run conformance/sync-paths.mjs to update.\n';
 for (const [flag, dest, source] of [
     ['--terminal', 'src/inc/LintelPaths.h', 'PathResolution.h'],
+    ['--terminal', 'src/inc/LintelLinkRows.h', 'LinkRows.h'],
     ['--torbie', 'tabby-links/src/pathResolution.ts', 'pathResolution.ts'],
+    ['--torbie', 'tabby-links/src/linkRows.ts', 'linkRows.ts'],
 ]) {
     const index = args.indexOf(flag); if (index < 0) continue;
     const target = join(args[index + 1], dest);

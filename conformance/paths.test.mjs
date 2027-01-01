@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { joinLinkRows } from '../paths/linkRows.ts';
 import { pathCandidates, selectPathCandidate, fileHostKind, isRemoteUncPath } from '../paths/pathResolution.ts';
 const cases = JSON.parse(readFileSync(new URL('../paths/cases.json', import.meta.url), 'utf8'));
 for (const c of cases) {
@@ -42,3 +43,21 @@ assert.deepEqual(ends('windows', String.raw`run "C:\Program Files\App\a b.exe" -
 assert.deepEqual(ends('windows', String.raw`'\\wsl.localhost\Ubuntu\home\a b.md'`), [String.raw`\\wsl.localhost\Ubuntu\home\a b.md`]);
 assert.deepEqual(ends('windows', String.raw`see C:\Program Files\x`), [String.raw`C:\Program`]);
 console.log('Quoted path checks passed.');
+
+// Links that a program broke over several rows.
+const wrapped = JSON.parse(readFileSync(new URL('../paths/wrappedLinks.json', import.meta.url), 'utf8'));
+const linkPatterns = { ...patterns, url: String.raw`\b(?:https?|ftp|file)://[-A-Za-z0-9+&@#/%?=~_|$!:,.;]*[A-Za-z0-9+&@#/%=~_|$]` };
+for (const c of wrapped) {
+    assert.equal(new Set(c.rows.map(r => r.length)).size, 1, `${c.name}: rows of one width`);
+    const row = c.rows.findIndex(r => r.includes(c.link));
+    const start = c.rows[row].indexOf(c.link);
+    const joined = joinLinkRows(c.rows, row, start, start + c.link.length, text => {
+        const found = new RegExp(linkPatterns[c.kind], 'g').exec(text);
+        return found?.index === 0 ? found[0].length : 0;
+    });
+    assert.equal(joined?.text ?? null, c.text, c.name);
+    // The parts are where the text is, so that a host can underline them.
+    if (joined) assert.ok(joined.text.startsWith(c.link.replaceAll('\uffff', '')) && joined.parts.length > 1, c.name);
+    if (joined) assert.equal(joined.parts.map(p => c.rows[p.row].slice(p.start, p.end)).join('').replaceAll('\uffff', ''), c.text, c.name);
+}
+console.log(`${wrapped.length} links over several rows passed.`);
